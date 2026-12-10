@@ -1,0 +1,458 @@
+{
+  "schema": 1,
+  "source_pdf": "Figure1.pdf",
+  "source_page": 1,
+  "source_sha256": "d67163d12e5163ab0b2d718591d86357fb67513f522667e8ba5cf8322417e2e6",
+  "source_format": "Nine DeviceCMYK raster XObjects with DeviceGray soft masks. These are the source artwork in the original PDF.",
+  "archival_master": "native_image_streams.zip",
+  "alpha_policy": "For the display derivative only, remove exterior-connected paper white with exactly zero source ink. All original CMYK and alpha samples are recoverable from the archival master.",
+  "color_policy": "MuPDF converts DeviceCMYK to sRGB for SVG/PNG display. PNG compression is lossless; source pixel dimensions and PDF placement transforms are preserved.",
+  "png_dpi": 600,
+  "attribution": "Author-provided Figure1.pdf, page 1, Panel B. No separate illustrator credit or license was identified in the PDF metadata or original figure caption.",
+  "placement": "Horizontal positions are relative to outermost displayed source leaves (approximately 93–536 PDF points). Match a group to its actual clade on the updated tree; the reference fractions are for visual comparison only.",
+  "groups": [
+    {
+      "key": "rhodophyta",
+      "clade": "Rhodophyta",
+      "description": "branching red alga",
+      "file": "rhodophyta.svg",
+      "sha256": "3b7a822b4b96deec62b4e672c4cfaac56521fa85e8d539778c3477bdb61b39ee",
+      "viewBox": [
+        0,
+        0,
+        25.622406005859375,
+        28.8499755859375
+      ],
+      "original_center_fraction": 0.07663,
+      "reference_pdf_bbox": [
+        114.13720703125,
+        639.2437744140625,
+        139.75961303710938,
+        668.09375
+      ],
+      "max_display_size_mm_at_600_dpi": [
+        13.535,
+        15.24
+      ],
+      "source_objects": [
+        {
+          "xref": 7526,
+          "smask_xref": 7635,
+          "pixels": [
+            414,
+            360
+          ],
+          "pdf_matrix": [
+            25.622400283813477,
+            0.0,
+            -0.0,
+            28.849971771240234,
+            114.13720703125,
+            639.2437744140625
+          ],
+          "cmyk_decoded_sha256": "2142cb07e3b4064ef04833c4c0cbcc4afdbb0b09fb03c6a2667e7534b6679e54",
+          "smask_decoded_sha256": "28a01d0d2c825780699083f234e86591ba1e4d29c94874f31e66345d6f39c70a",
+          "encoded_cmyk_stream_sha256": "c2c3f1f981a61871eb97a49cf5cd14a14b36d68ff95c0dcfebf7c233e3a3acde",
+          "encoded_smask_stream_sha256": "268a3a344ce05d9473316fe396e98754d97784c69494bef857b502743f58581f",
+          "renderable_png_sha256": "ca4274df05a27c502f6d71b2d761b07991470092bb7f81ab4de89aec094defab",
+          "outside_white_pixels_removed": 88426,
+          "effective_dpi_in_original": [
+            1163.36,
+            898.44
+          ]
+        }
+      ]
+    },
+    {
+      "key": "chlorophyta",
+      "clade": "Chlorophyta",
+      "description": "biflagellate chlorophyte",
+      "file": "chlorophyta.svg",
+      "sha256": "8a70f2d9e0f251fd637881027f69e64e7cff14b34ee6eec26c6be60eed009393",
+      "viewBox": [
+        0,
+        0,
+        18.325363159179688,
+        27.8961181640625
+      ],
+      "original_center_fraction": 0.22794,
+      "reference_pdf_bbox": [
+        184.81556701660156,
+        641.6199951171875,
+        203.14093017578125,
+        669.51611328125
+      ],
+      "max_display_size_mm_at_600_dpi": [
+        9.398,
+        14.306
+      ],
+      "source_objects": [
+        {
+          "xref": 7529,
+          "smask_xref": 7629,
+          "pixels": [
+            222,
+            430
+          ],
+          "pdf_matrix": [
+            18.325363159179688,
+            0.0,
+            -0.0,
+            27.896121978759766,
+            184.81556701660156,
+            641.6199951171875
+          ],
+          "cmyk_decoded_sha256": "0ef819014e78bdec0234e4b7a5b5cf266bf6b82bff466e5944b4047bd85509d2",
+          "smask_decoded_sha256": "79a7fbf8c12ed9c08a74d6c2b79a12dd7481c6ade1de5f83ddaa61ed2eac5da6",
+          "encoded_cmyk_stream_sha256": "31baed3e82ec5c4fd18b9eec9eb7cda719b886a12be272582f86775261e46c59",
+          "encoded_smask_stream_sha256": "9fae928fff90c683199ca26ca69dee57f47cb96f4a440eba6ab28ee084447101",
+          "renderable_png_sha256": "ffb38add7db62907dd088ff97039e06f2030a9b96a1f3c7499de0e48df9bf78d",
+          "outside_white_pixels_removed": 62380,
+          "effective_dpi_in_original": [
+            872.23,
+            1109.83
+          ]
+        }
+      ]
+    },
+    {
+      "key": "streptophyta",
+      "clade": "Streptophyta",
+      "description": "whorled charophyte",
+      "file": "streptophyta.svg",
+      "sha256": "8984993379c78e9741df08f19c2a9a34a8c8919794b99668f212896b100ae1b6",
+      "viewBox": [
+        0,
+        0,
+        20.981658935546875,
+        26.7203369140625
+      ],
+      "original_center_fraction": 0.37626,
+      "reference_pdf_bbox": [
+        249.19393920898438,
+        699.4215087890625,
+        270.17559814453125,
+        726.141845703125
+      ],
+      "max_display_size_mm_at_600_dpi": [
+        11.007,
+        14.017
+      ],
+      "source_objects": [
+        {
+          "xref": 7535,
+          "smask_xref": 7617,
+          "pixels": [
+            260,
+            336
+          ],
+          "pdf_matrix": [
+            20.981658935546875,
+            0.0,
+            -0.0,
+            26.720340728759766,
+            249.19393920898438,
+            699.4215087890625
+          ],
+          "cmyk_decoded_sha256": "3a656c70c4d0ad9c111a4a2b505a207c1c1b3c36555819d3eccf992d61c2e10e",
+          "smask_decoded_sha256": "a69911776fa7d065fdbce5e86743f24b86a056b1877a731e93db634b6d7ef436",
+          "encoded_cmyk_stream_sha256": "75c9a66d43f5bd6215df4a05587ee6d48fd85d9fe39c12e0927eea04d2abae13",
+          "encoded_smask_stream_sha256": "6074b9e4fa1a7b3e03128a789e4e670c2fdfc20c4861c9a3c476b1461126bc34",
+          "renderable_png_sha256": "36e48541675eb1eabc19fc3235e591ae9ff217ddf1934c8d2da91eaf4df9fa28",
+          "outside_white_pixels_removed": 71167,
+          "effective_dpi_in_original": [
+            892.21,
+            905.38
+          ]
+        }
+      ]
+    },
+    {
+      "key": "embryophyta",
+      "clade": "Embryophyta",
+      "description": "moss cushion and leafy shoot (two original objects)",
+      "file": "embryophyta.svg",
+      "sha256": "0f7a177047c55bd27ebb326efc6f4a1bcf1ebf7c440d83c32f4cbe20ce045d3d",
+      "viewBox": [
+        0,
+        0,
+        30.127227783203125,
+        27.81378173828125
+      ],
+      "original_center_fraction": 0.45449,
+      "reference_pdf_bbox": [
+        279.27337646484375,
+        692.00390625,
+        309.4006042480469,
+        719.8176879882812
+      ],
+      "max_display_size_mm_at_600_dpi": [
+        28.538,
+        26.347
+      ],
+      "source_objects": [
+        {
+          "xref": 7541,
+          "smask_xref": 7605,
+          "pixels": [
+            738,
+            472
+          ],
+          "pdf_matrix": [
+            30.12721824645996,
+            0.0,
+            -0.0,
+            11.345254898071289,
+            279.27337646484375,
+            692.00390625
+          ],
+          "cmyk_decoded_sha256": "2b7e0e1e6505c150c7dc3fdd8af8ebde59d42caa32e7adffb08513805be79c17",
+          "smask_decoded_sha256": "fffe13720a62799fa3684c5a6be7143ecc4d62ef5eb9ca3424486780b882684e",
+          "encoded_cmyk_stream_sha256": "ebaf00bd8b7a503948f62502866b2055ee314dccd53e204cab4047965459851f",
+          "encoded_smask_stream_sha256": "4b4414f8676fd534180613230fd7df0b188ea15247101b5440b5c93bea29e7b4",
+          "renderable_png_sha256": "f2098f3230718a27cc0eb3a48ff1f9e19364e2601877e474435b3d13b3913072",
+          "outside_white_pixels_removed": 124371,
+          "effective_dpi_in_original": [
+            1763.72,
+            2995.44
+          ]
+        },
+        {
+          "xref": 7538,
+          "smask_xref": 7611,
+          "pixels": [
+            386,
+            466
+          ],
+          "pdf_matrix": [
+            17.250572204589844,
+            0.0,
+            -0.0,
+            16.493263244628906,
+            285.7117004394531,
+            703.3244018554688
+          ],
+          "cmyk_decoded_sha256": "73fc3a5c1a0628afea063baedca39097c87f7aa9969b73cae23f252e6305d917",
+          "smask_decoded_sha256": "82e340f0e83ea832c8ff2cc3b6b421bf0cc931faa96e4402cca64e1eb4f1a9d1",
+          "encoded_cmyk_stream_sha256": "af176917fb85c4429f86e0d924d969e87b917a4e4472c88f52d89fee2b025c1f",
+          "encoded_smask_stream_sha256": "32f343d469ad5841728c1f659ddea05a8730b29df8cb5498a7574d677da2bf23",
+          "renderable_png_sha256": "278c89e3b2f83e41c13cfcee9832f3ee13c098a354492d75ee524e2363b05ed5",
+          "outside_white_pixels_removed": 119514,
+          "effective_dpi_in_original": [
+            1611.08,
+            2034.29
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tracheophyta",
+      "clade": "Tracheophyta",
+      "description": "pair of coniferous trees",
+      "file": "tracheophyta.svg",
+      "sha256": "f4bde38ad93f77a8808f1007451310725d83fc1ca3aeb6bd8182bb0d6083b40f",
+      "viewBox": [
+        0,
+        0,
+        17.273956298828125,
+        18.3516845703125
+      ],
+      "original_center_fraction": 0.51973,
+      "reference_pdf_bbox": [
+        314.602294921875,
+        684.0708618164062,
+        331.8762512207031,
+        702.4225463867188
+      ],
+      "max_display_size_mm_at_600_dpi": [
+        22.521,
+        23.926
+      ],
+      "source_objects": [
+        {
+          "xref": 7550,
+          "smask_xref": 7587,
+          "pixels": [
+            532,
+            718
+          ],
+          "pdf_matrix": [
+            17.273954391479492,
+            0.0,
+            -0.0,
+            18.351696014404297,
+            314.602294921875,
+            684.0708618164062
+          ],
+          "cmyk_decoded_sha256": "1823ad0dd5fe09877e5fb68de4266f2ccaf74a8aef870593729b8fd6e7edd078",
+          "smask_decoded_sha256": "88bc006fab15acd8bb530055b20794dee2694435b3bdcbb77b1e8fea7e8b4036",
+          "encoded_cmyk_stream_sha256": "aa9da50cf11f13c1492e1734ae083c73af29bf96231f0ea47f03c82371ab2764",
+          "encoded_smask_stream_sha256": "af91f8f71b0af048bc9c922ee12469a4cd6f462844c1fdaf4ad4adbdef6ee147",
+          "renderable_png_sha256": "42fb483c13e2fb76e4464234c54e7d487412052fb46fca527867f0b8dee7064d",
+          "outside_white_pixels_removed": 232299,
+          "effective_dpi_in_original": [
+            2217.44,
+            2816.96
+          ]
+        }
+      ]
+    },
+    {
+      "key": "mesangiospermae",
+      "clade": "Mesangiospermae",
+      "description": "banana (monocot)",
+      "file": "mesangiospermae.svg",
+      "sha256": "11353b799bf948a32e8c84235ecdf65c4f796a4b57854be5ef1ccfb87a402f69",
+      "viewBox": [
+        0,
+        0,
+        22.077362060546875,
+        16.8785400390625
+      ],
+      "original_center_fraction": 0.597,
+      "reference_pdf_bbox": [
+        346.43048095703125,
+        671.475830078125,
+        368.5078430175781,
+        688.3543701171875
+      ],
+      "max_display_size_mm_at_600_dpi": [
+        28.172,
+        21.538
+      ],
+      "source_objects": [
+        {
+          "xref": 7544,
+          "smask_xref": 7599,
+          "pixels": [
+            600,
+            306
+          ],
+          "pdf_matrix": [
+            18.21734619140625,
+            7.489598274230957,
+            -3.8600146770477295,
+            9.388916969299316,
+            350.2904968261719,
+            671.475830078125
+          ],
+          "cmyk_decoded_sha256": "e48882dd0b9e3181710d2543aa53ed5e2c352ed552f48c33f5eccb6b80769dfe",
+          "smask_decoded_sha256": "3b069c4da2557bfe3bcda399e8eeed622dfc8b534fbbcff764bee249cc628900",
+          "encoded_cmyk_stream_sha256": "b62b11b5f8952df2ebb6cf4b0c8691703001204931fd07194d4c47d41011130f",
+          "encoded_smask_stream_sha256": "6ca078910fa37cc831f398d7d27b4db9f562af95f15543d9cc0e09a00fd75421",
+          "renderable_png_sha256": "ccaa6f13460f2644a114ed80279e99c4e0f8388d608545d0c93c18327d75b154",
+          "outside_white_pixels_removed": 105435,
+          "effective_dpi_in_original": [
+            2193.24,
+            2170.34
+          ]
+        }
+      ]
+    },
+    {
+      "key": "rosids",
+      "clade": "Rosids",
+      "description": "grape cluster",
+      "file": "rosids.svg",
+      "sha256": "52ad8fef5367b65621823fe147d9cb0d5c385f3b86a588044804d73afff4a5ea",
+      "viewBox": [
+        0,
+        0,
+        21.64849853515625,
+        23.33184814453125
+      ],
+      "original_center_fraction": 0.79349,
+      "reference_pdf_bbox": [
+        433.69134521484375,
+        662.2085571289062,
+        455.33984375,
+        685.5404052734375
+      ],
+      "max_display_size_mm_at_600_dpi": [
+        20.489,
+        22.083
+      ],
+      "source_objects": [
+        {
+          "xref": 7547,
+          "smask_xref": 7593,
+          "pixels": [
+            484,
+            534
+          ],
+          "pdf_matrix": [
+            21.64850616455078,
+            0.0,
+            -0.0,
+            23.33184242248535,
+            433.69134521484375,
+            662.2085571289062
+          ],
+          "cmyk_decoded_sha256": "9230dbea14e37ded369bd503b4165e6d082171f7fea403a92439ecf03f9ca8bf",
+          "smask_decoded_sha256": "9458f18ad3cdc096ef237a92c6040b365522952bb0ae31febe5a6f1e58125ebc",
+          "encoded_cmyk_stream_sha256": "538dbc6dc4be551d6cdf7a9a307288a34132a04bb4912fecc5348bc53463c830",
+          "encoded_smask_stream_sha256": "c784967915e45a151a246f10ef133cf42fe14b7b9c515a8dcad13f9768ee7eac",
+          "renderable_png_sha256": "092ee1f7a2f70d591d983a1feff211f1010de62892a651060bdcb4627939e070",
+          "outside_white_pixels_removed": 123370,
+          "effective_dpi_in_original": [
+            1609.72,
+            1647.88
+          ]
+        }
+      ]
+    },
+    {
+      "key": "fabids",
+      "clade": "Fabids",
+      "description": "palmate-leaved plant with tuberous roots",
+      "file": "fabids.svg",
+      "sha256": "6480cc080dace5b6e4cd70e274c2c52a008f1bca86564fd25c82c2cfa96f3662",
+      "viewBox": [
+        0,
+        0,
+        25.072906494140625,
+        41.88214111328125
+      ],
+      "original_center_fraction": 0.88885,
+      "reference_pdf_bbox": [
+        474.22283935546875,
+        657.9378662109375,
+        499.2957458496094,
+        699.8200073242188
+      ],
+      "max_display_size_mm_at_600_dpi": [
+        10.796,
+        18.034
+      ],
+      "source_objects": [
+        {
+          "xref": 7532,
+          "smask_xref": 7623,
+          "pixels": [
+            294,
+            426
+          ],
+          "pdf_matrix": [
+            25.07291603088379,
+            0.0,
+            -0.0,
+            41.88216018676758,
+            474.22283935546875,
+            657.9378662109375
+          ],
+          "cmyk_decoded_sha256": "47603c650c63c805b3a49f09f9e2488f77ade15fdfe89da79fd15bfb2532c6c2",
+          "smask_decoded_sha256": "b161590592460e3d77e527181597937206ce4a518f7f1399c2bf6f30034c5daa",
+          "encoded_cmyk_stream_sha256": "bb2812349e29031b97bef520690cdad1f9d133b3babfa1dd1e98a7791129655b",
+          "encoded_smask_stream_sha256": "3ff1e30cb0c5b2473c5f5c4a6f96d3bbcf4941c25a1a8f05f1777177e4f24c4d",
+          "renderable_png_sha256": "00ea51b6d6dece82fa01e3a53aaab3097ea0df5b46f8f20ba5bd9c7dde9dc962",
+          "outside_white_pixels_removed": 79329,
+          "effective_dpi_in_original": [
+            844.26,
+            732.34
+          ]
+        }
+      ]
+    }
+  ],
+  "archival_master_sha256": "ff1efc1b6e19db375d8936d3b904b695486849792f1ec8d243db19cc481c2ed9"
+}

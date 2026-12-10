@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use these plotting, table-generation, and downstream analysis scripts, please cite our iMeta study."
+title: "Horizontal Gene Transfer Drives Evolutionary Innovation in Algae and Plants — Figure Plotting and Downstream Statistical Analysis Scripts"
+version: "1.0.0"
+date-released: "2026-12-10"
+license: "MIT"
+type: software
+repository-code: "https://github.com/Fanxiao-hh/Archaeplastida-HGT-Code"
+authors:
+  - family-names: "Fan"
+    given-names: "Xiao"
+  - family-names: "Wu"
+    given-names: "Yukun"
+  - family-names: "Zhang"
+    given-names: "Wei"
+  - family-names: "Wang"
+    given-names: "Lepu"
+  - family-names: "Ye"
+    given-names: "Naihao"

@@ -1,0 +1,124 @@
+species_id	display_name	source	source_taxid	source_assembly	original_assembly_accession	contig_n50_bp
+A001_Glaucophyta--Glaucocystophyceae--Cyanopa	Cyanophora paradoxa	Revised data, assembly taxid and supplied NCBI taxonomy	2762	Glaucophyta--Glaucocystophyceae--Cyanopa	GCA_004431415.1	213946
+A002_Rhodophyta--Cyanidiococcus--Cyaniya	Cyanidiococcus yangmingshanensis	Original Table S1, exact assembly key	2759657	Rhodophyta--Cyanidiococcus--Cyaniya	GCA_013995675.1	653084
+A003_Rhodophyta--Cyanidioschyzon--Cyanime	Cyanidioschyzon merolae	Revised data, assembly taxid and supplied NCBI taxonomy	45157	Rhodophyta--Cyanidioschyzon--Cyanime	GCF_000091205.1	859119
+A004_Rhodophyta--Galdieria--Galdipa	Galdieria partita	Original Table S1, exact assembly key	83373	Rhodophyta--Galdieria--Galdipa	GCA_025991245.1	225451
+A005_Rhodophyta--Galdieria--Galdisu	Galdieria sulphuraria	Revised data, assembly taxid and supplied NCBI taxonomy	130081	Rhodophyta--Galdieria--Galdisu	GCF_000341285.1	116786
+A006_Rhodophyta--Gigartinaceae--Chondcr	Chondrus crispus	Revised data, assembly taxid and supplied NCBI taxonomy	2769	Rhodophyta--Gigartinaceae--Chondcr	GCF_000350225.1	78937
+A007_Rhodophyta--Gracilaria--Gracido	Gracilaria domingensis	Original Table S1, exact assembly key	2774	Rhodophyta--Gracilaria--Gracido	GCA_022539475.1	133586
+A008_Rhodophyta--Gracilariaceae--Gracich	Gracilariopsis chorda	Revised data, assembly taxid and supplied NCBI taxonomy	448386	Rhodophyta--Gracilariaceae--Gracich	GCA_003194525.1	220274
+A009_Rhodophyta--Porphyra--Porphum	Porphyra umbilicalis	Revised data, assembly taxid and supplied NCBI taxonomy	2786	Rhodophyta--Porphyra--Porphum	GCA_002049455.2	187978
+A010_Rhodophyta--Porphyridium--Porphpu	Porphyridium purpureum	Revised data, assembly taxid and supplied NCBI taxonomy	35688	Rhodophyta--Porphyridium--Porphpu		1853716
+A011_Rhodophyta--Rhodophyta--Neopyropia_yezoensis	Neopyropia yezoensis	Original Table S1, exact assembly key	2853170	Rhodophyta--Rhodophyta--Neopyropia_yezoensis	GCA_009829735.1	202496
+A012_Rhodophyta--Rhodophyta--Rhodosorus_marinus	Rhodosorus marinus	Revised data, assembly taxid and supplied NCBI taxonomy	101924	Rhodophyta--Rhodophyta--Rhodosorus_marinus	GCA_029953675.1	3187197
+A013_Viridiplantae--Bathycoccaceae--Bathypr	Bathycoccus prasinos	Revised data, assembly taxid and supplied NCBI taxonomy	41875	Viridiplantae--Bathycoccaceae--Bathypr	GCF_002220235.1	663424
+A014_Viridiplantae--Bathycoccaceae--Ostresp	Ostreococcus sp. 'lucimarinus'	Revised data, assembly taxid and supplied NCBI taxonomy	242159	Viridiplantae--Bathycoccaceae--Ostresp	GCF_000092065.1	708927
+A015_Viridiplantae--Bryophyta--Physcpa	Physcomitrium patens	Revised data, assembly taxid and supplied NCBI taxonomy	3218	Viridiplantae--Bryophyta--Physcpa	GCF_000002425.4	465069
+A016_Viridiplantae--Characeae--Charabr	Chara braunii	Revised data, assembly taxid and supplied NCBI taxonomy	69332	Viridiplantae--Characeae--Charabr	GCA_003427395.1	11762
+A017_Viridiplantae--Chlamydomonadaceae--Chlamre	Chlamydomonas reinhardtii	Revised data, assembly taxid and supplied NCBI taxonomy	3055	Viridiplantae--Chlamydomonadaceae--Chlamre	GCF_000002595.1	44607
+A018_Viridiplantae--Chlorellaceae--Auxenpr	Auxenochlorella protothecoides	Revised data, assembly taxid and supplied NCBI taxonomy	3075	Viridiplantae--Chlorellaceae--Auxenpr	GCF_000733215.1	35091
+A019_Viridiplantae--Chlorellaceae--Chlorva	Chlorella variabilis	Revised data, assembly taxid and supplied NCBI taxonomy	554065	Viridiplantae--Chlorellaceae--Chlorva	GCF_000147415.1	27941
+A020_Viridiplantae--Chlorophyta--Astrephomene_gubernaculifera	Astrephomene gubernaculifera	Revised data, assembly taxid and supplied NCBI taxonomy	47775	Viridiplantae--Chlorophyta--Astrephomene_gubernaculifera	GCA_021605115.1	1506991
+A022_Viridiplantae--Chlorophyta--Edaphochlamys_debaryana	Edaphochlamys debaryana	Revised data, assembly taxid and supplied NCBI taxonomy	47281	Viridiplantae--Chlorophyta--Edaphochlamys_debaryana	GCA_016858145.1	726162
+A023_Viridiplantae--Chlorophyta--Gonium_pectorale	Gonium pectorale	Revised data, assembly taxid and supplied NCBI taxonomy	33097	Viridiplantae--Chlorophyta--Gonium_pectorale	GCA_001584585.1	16298
+A024_Viridiplantae--Chlorophyta--Haematococcus_lacustris	Haematococcus lacustris	Revised data, assembly taxid and supplied NCBI taxonomy	44745	Viridiplantae--Chlorophyta--Haematococcus_lacustris	GCA_030144725.1	144907
+A025_Viridiplantae--Chlorophyta--Micractinium_conductrix	Micractinium conductrix	Revised data, assembly taxid and supplied NCBI taxonomy	554055	Viridiplantae--Chlorophyta--Micractinium_conductrix	GCA_002245815.2	1210495
+A026_Viridiplantae--Chlorophyta--Ostreobium_quekettii	Ostreobium quekettii	Revised data, assembly taxid and supplied NCBI taxonomy	121088	Viridiplantae--Chlorophyta--Ostreobium_quekettii	GCA_905146915.1	69688
+A027_Viridiplantae--Chlorophyta--Pedinophyceae_sp_YPF-701	Pedinophyceae sp. YPF-701	Original Table S1, exact assembly key	35422	Viridiplantae--Chlorophyta--Pedinophyceae_sp_YPF-701	GCA_916048055.1	1232795
+A028_Viridiplantae--Chlorophyta--Picochlorum_sp_BPE23	Picochlorum sp. BPE23	Original Table S1, exact assembly key	249344	Viridiplantae--Chlorophyta--Picochlorum_sp_BPE23	GCA_025209375.1	1109381
+A029_Viridiplantae--Chlorophyta--Pleodorina_starrii	Pleodorina starrii	Revised data, assembly taxid and supplied NCBI taxonomy	330485	Viridiplantae--Chlorophyta--Pleodorina_starrii	GCA_030267485.1	1064554
+A030_Viridiplantae--Chlorophyta--Pycnococcus_provasolii	Pycnococcus provasolii	Revised data, assembly taxid and supplied NCBI taxonomy	41880	Viridiplantae--Chlorophyta--Pycnococcus_provasolii	GCA_015473125.1	534558
+A031_Viridiplantae--Chlorophyta--Raphidocelis_subcapitata	Raphidocelis subcapitata	Revised data, assembly taxid and supplied NCBI taxonomy	307507	Viridiplantae--Chlorophyta--Raphidocelis_subcapitata	GCA_003203535.1	91765
+A032_Viridiplantae--Chlorophyta--Scenedesmus_sp_PABB004	Scenedesmus sp. PABB004	Original Table S1, exact assembly key	3087	Viridiplantae--Chlorophyta--Scenedesmus_sp_PABB004	GCA_014905635.1	1281093
+A033_Viridiplantae--Chlorophyta--Tetradesmus_obliquus	Tetradesmus obliquus (DOE0152z)	Revised data, assembly taxid and supplied NCBI taxonomy	3088	Viridiplantae--Chlorophyta--Tetradesmus_obliquus	GCA_030272055.1	6027792
+A034_Viridiplantae--Chlorophyta--Trebouxia_sp_A1-2	Trebouxia sp. A1-2	Original Table S1, exact assembly key	13786	Viridiplantae--Chlorophyta--Trebouxia_sp_A1-2	GCA_008636185.1	151515
+A035_Viridiplantae--Chloropicophyceae--Chlorpr	Chloropicon primus	Revised data, assembly taxid and supplied NCBI taxonomy	1764295	Viridiplantae--Chloropicophyceae--Chlorpr	GCA_007859695.1	1089399
+A036_Viridiplantae--Coccomyxa--Coccosu	Coccomyxa subellipsoidea	Revised data, assembly taxid and supplied NCBI taxonomy	248742	Viridiplantae--Coccomyxa--Coccosu	GCF_000258705.1	1959569
+A037_Viridiplantae--Klebsormidiophyceae--Klebsni	Klebsormidium nitens	Revised data, assembly taxid and supplied NCBI taxonomy	105231	Viridiplantae--Klebsormidiophyceae--Klebsni	GCA_000708835.1	72848
+A038_Viridiplantae--Mamiellaceae--Microco	Micromonas commoda	Revised data, assembly taxid and supplied NCBI taxonomy	296587	Viridiplantae--Mamiellaceae--Microco	GCF_000090985.2	1394110
+A039_Viridiplantae--Streptophyta--Closterium_sp_NIES-67	Closterium sp. NIES-67	Original Table S1, exact assembly key	34145	Viridiplantae--Streptophyta--Closterium_sp_NIES-67	GCA_027943415.1	350752
+A040_Viridiplantae--Tracheophyta--Abruspr	Abrus precatorius	Revised data, assembly taxid and supplied NCBI taxonomy	3816	Viridiplantae--Tracheophyta--Abruspr	GCF_003935025.1	11837218
+A041_Viridiplantae--Tracheophyta--Aegilta	Aegilops tauschii	Revised data, assembly taxid and supplied NCBI taxonomy	37682	Viridiplantae--Tracheophyta--Aegilta	GCF_001957025.1	468757
+A042_Viridiplantae--Tracheophyta--Ambortr	Amborella trichopoda	Revised data, assembly taxid and supplied NCBI taxonomy	13333	Viridiplantae--Tracheophyta--Ambortr	GCF_000471905.2	29458
+A043_Viridiplantae--Tracheophyta--Ananaco	Ananas comosus	Revised data, assembly taxid and supplied NCBI taxonomy	4615	Viridiplantae--Tracheophyta--Ananaco	GCF_001540865.1	114399
+A044_Viridiplantae--Tracheophyta--Arabith	Arabidopsis thaliana	Revised data, assembly taxid and supplied NCBI taxonomy	3702	Viridiplantae--Tracheophyta--Arabith	GCF_000001735.4	11194537
+A045_Viridiplantae--Tracheophyta--Arachhy	Arachis hypogaea	Revised data, assembly taxid and supplied NCBI taxonomy	3818	Viridiplantae--Tracheophyta--Arachhy	GCF_003086295.1	1517400
+A046_Viridiplantae--Tracheophyta--Asparof	Asparagus officinalis	Revised data, assembly taxid and supplied NCBI taxonomy	4686	Viridiplantae--Tracheophyta--Asparof	GCF_001876935.1	46553
+A047_Viridiplantae--Tracheophyta--Betavu	Beta vulgaris	Revised data, assembly taxid and supplied NCBI taxonomy	161934	Viridiplantae--Tracheophyta--Betavu	GCF_000511025.2	38964
+A048_Viridiplantae--Tracheophyta--Brachdi	Brachypodium distachyon	Revised data, assembly taxid and supplied NCBI taxonomy	15368	Viridiplantae--Tracheophyta--Brachdi	GCF_000005505.3	21988513
+A049_Viridiplantae--Tracheophyta--Cajanca	Cajanus cajan	Revised data, assembly taxid and supplied NCBI taxonomy	3821	Viridiplantae--Tracheophyta--Cajanca	GCF_000340665.1	22480
+A050_Viridiplantae--Tracheophyta--Camelsi	Camellia sinensis	Revised data, assembly taxid and supplied NCBI taxonomy	4442	Viridiplantae--Tracheophyta--Camelsi	GCF_004153795.1	67050
+A051_Viridiplantae--Tracheophyta--Capsian	Capsicum annuum	Revised data, assembly taxid and supplied NCBI taxonomy	4072	Viridiplantae--Tracheophyta--Capsian	GCF_000710875.1	74727
+A052_Viridiplantae--Tracheophyta--Caricpa	Carica papaya	Revised data, assembly taxid and supplied NCBI taxonomy	3649	Viridiplantae--Tracheophyta--Caricpa	GCF_000150535.2	10832
+A053_Viridiplantae--Tracheophyta--Chenoqu	Chenopodium quinoa	Revised data, assembly taxid and supplied NCBI taxonomy	63459	Viridiplantae--Tracheophyta--Chenoqu	GCF_001683475.1	1787824
+A054_Viridiplantae--Tracheophyta--Cicerar	Cicer arietinum	Revised data, assembly taxid and supplied NCBI taxonomy	3827	Viridiplantae--Tracheophyta--Cicerar	GCF_000331145.1	34102
+A055_Viridiplantae--Tracheophyta--Citrusi	Citrus sinensis	Revised data, assembly taxid and supplied NCBI taxonomy	2711	Viridiplantae--Tracheophyta--Citrusi	GCF_000317415.1	51236
+A056_Viridiplantae--Tracheophyta--Coffear	Coffea arabica	Revised data, assembly taxid and supplied NCBI taxonomy	13443	Viridiplantae--Tracheophyta--Coffear	GCF_003713225.1	3917557
+A057_Viridiplantae--Tracheophyta--Cucumsa	Cucumis sativus	Revised data, assembly taxid and supplied NCBI taxonomy	3659	Viridiplantae--Tracheophyta--Cucumsa	GCF_000004075.2	42349
+A058_Viridiplantae--Tracheophyta--Cucurpe	Cucurbita pepo	Revised data, assembly taxid and supplied NCBI taxonomy	3663	Viridiplantae--Tracheophyta--Cucurpe	GCF_002806865.1	109364
+A059_Viridiplantae--Tracheophyta--Cynarca	Cynara cardunculus	Revised data, assembly taxid and supplied NCBI taxonomy	4265	Viridiplantae--Tracheophyta--Cynarca	GCF_001531365.1	19399
+A060_Viridiplantae--Tracheophyta--Daucuca	Daucus carota	Revised data, assembly taxid and supplied NCBI taxonomy	4039	Viridiplantae--Tracheophyta--Daucuca	GCF_001625215.1	56385
+A061_Viridiplantae--Tracheophyta--Dendrca	Dendrobium catenatum	Revised data, assembly taxid and supplied NCBI taxonomy	906689	Viridiplantae--Tracheophyta--Dendrca	GCF_001605985.2	51763
+A062_Viridiplantae--Tracheophyta--Duriozi	Durio zibethinus	Revised data, assembly taxid and supplied NCBI taxonomy	66656	Viridiplantae--Tracheophyta--Duriozi	GCF_002303985.1	549783
+A063_Viridiplantae--Tracheophyta--Erythgu	Erythranthe guttata	Revised data, assembly taxid and supplied NCBI taxonomy	4155	Viridiplantae--Tracheophyta--Erythgu	GCF_000504015.1	45503
+A064_Viridiplantae--Tracheophyta--Eucalgr	Eucalyptus grandis	Revised data, assembly taxid and supplied NCBI taxonomy	71139	Viridiplantae--Tracheophyta--Eucalgr	GCF_000612305.1	67273
+A065_Viridiplantae--Tracheophyta--Eutresa	Eutrema salsugineum	Revised data, assembly taxid and supplied NCBI taxonomy	72664	Viridiplantae--Tracheophyta--Eutresa	GCF_000478725.1	222588
+A066_Viridiplantae--Tracheophyta--Fragave	Fragaria vesca	Revised data, assembly taxid and supplied NCBI taxonomy	57918	Viridiplantae--Tracheophyta--Fragave	GCF_000184155.1	28051
+A067_Viridiplantae--Tracheophyta--Glyciso	Glycine soja	Revised data, assembly taxid and supplied NCBI taxonomy	3848	Viridiplantae--Tracheophyta--Glyciso	GCF_004193775.1	3325257
+A068_Viridiplantae--Tracheophyta--Gossyar	Gossypium arboreum	Revised data, assembly taxid and supplied NCBI taxonomy	29729	Viridiplantae--Tracheophyta--Gossyar	GCF_000612285.1	71980
+A069_Viridiplantae--Tracheophyta--Heliaan	Helianthus annuus	Revised data, assembly taxid and supplied NCBI taxonomy	4232	Viridiplantae--Tracheophyta--Heliaan	GCF_002127325.1	414085
+A070_Viridiplantae--Tracheophyta--Herraum	Herrania umbratica	Revised data, assembly taxid and supplied NCBI taxonomy	108875	Viridiplantae--Tracheophyta--Herraum	GCF_002168275.1	46150
+A071_Viridiplantae--Tracheophyta--Heveabr	Hevea brasiliensis	Revised data, assembly taxid and supplied NCBI taxonomy	3981	Viridiplantae--Tracheophyta--Heveabr	GCF_001654055.1	60046
+A072_Viridiplantae--Tracheophyta--Ipomoni	Ipomoea nil	Revised data, assembly taxid and supplied NCBI taxonomy	35883	Viridiplantae--Tracheophyta--Ipomoni	GCF_001879475.1	1873359
+A073_Viridiplantae--Tracheophyta--Jatrocu	Jatropha curcas	Revised data, assembly taxid and supplied NCBI taxonomy	180498	Viridiplantae--Tracheophyta--Jatrocu	GCF_000696525.1	27229
+A074_Viridiplantae--Tracheophyta--Juglare	Juglans regia	Revised data, assembly taxid and supplied NCBI taxonomy	51240	Viridiplantae--Tracheophyta--Juglare	GCF_001411555.1	38661
+A075_Viridiplantae--Tracheophyta--Lactusa	Lactuca sativa	Revised data, assembly taxid and supplied NCBI taxonomy	4236	Viridiplantae--Tracheophyta--Lactusa	GCF_002870075.1	28336
+A076_Viridiplantae--Tracheophyta--Lupinan	Lupinus angustifolius	Revised data, assembly taxid and supplied NCBI taxonomy	3871	Viridiplantae--Tracheophyta--Lupinan	GCF_001865875.1	48365
+A077_Viridiplantae--Tracheophyta--Malusdo	Malus domestica	Revised data, assembly taxid and supplied NCBI taxonomy	3750	Viridiplantae--Tracheophyta--Malusdo	GCF_002114115.1	588895
+A078_Viridiplantae--Tracheophyta--Manihes	Manihot esculenta	Revised data, assembly taxid and supplied NCBI taxonomy	3983	Viridiplantae--Tracheophyta--Manihes	GCF_001659605.1	27868
+A079_Viridiplantae--Tracheophyta--Medictr	Medicago truncatula	Revised data, assembly taxid and supplied NCBI taxonomy	3880	Viridiplantae--Tracheophyta--Medictr	GCF_000219495.3	339060
+A080_Viridiplantae--Tracheophyta--Momorch	Momordica charantia	Revised data, assembly taxid and supplied NCBI taxonomy	3673	Viridiplantae--Tracheophyta--Momorch	GCF_001995035.1	25086
+A081_Viridiplantae--Tracheophyta--Morusno	Morus notabilis	Revised data, assembly taxid and supplied NCBI taxonomy	981085	Viridiplantae--Tracheophyta--Morusno	GCF_000414095.1	40438
+A082_Viridiplantae--Tracheophyta--Musaac	Musa acuminata	Revised data, assembly taxid and supplied NCBI taxonomy	4641	Viridiplantae--Tracheophyta--Musaac	GCF_000313855.2	28326
+A083_Viridiplantae--Tracheophyta--Nelumnu	Nelumbo nucifera	Revised data, assembly taxid and supplied NCBI taxonomy	4432	Viridiplantae--Tracheophyta--Nelumnu	GCF_000365185.1	44440
+A084_Viridiplantae--Tracheophyta--Nicotat	Nicotiana attenuata	Revised data, assembly taxid and supplied NCBI taxonomy	49451	Viridiplantae--Tracheophyta--Nicotat	GCF_001879085.1	64201
+A085_Viridiplantae--Tracheophyta--Oleaeu	Olea europaea	Revised data, assembly taxid and supplied NCBI taxonomy	4146	Viridiplantae--Tracheophyta--Oleaeu	GCF_002742605.1	48313
+A086_Viridiplantae--Tracheophyta--Oryzasa	Oryza sativa	Revised data, assembly taxid and supplied NCBI taxonomy	4530	Viridiplantae--Tracheophyta--Oryzasa	GCF_001433935.1	7711345
+A087_Viridiplantae--Tracheophyta--Panicha	Panicum hallii	Revised data, assembly taxid and supplied NCBI taxonomy	206008	Viridiplantae--Tracheophyta--Panicha	GCF_002211085.1	1111465
+A088_Viridiplantae--Tracheophyta--Papavso	Papaver somniferum	Revised data, assembly taxid and supplied NCBI taxonomy	3469	Viridiplantae--Tracheophyta--Papavso	GCF_003573695.1	1773300
+A089_Viridiplantae--Tracheophyta--Phalaeq	Phalaenopsis equestris	Revised data, assembly taxid and supplied NCBI taxonomy	78828	Viridiplantae--Tracheophyta--Phalaeq	GCF_001263595.1	21149
+A090_Viridiplantae--Tracheophyta--Phoenda	Phoenix dactylifera	Revised data, assembly taxid and supplied NCBI taxonomy	42345	Viridiplantae--Tracheophyta--Phoenda	GCF_000413155.1	10936
+A091_Viridiplantae--Tracheophyta--Popultr	Populus trichocarpa	Revised data, assembly taxid and supplied NCBI taxonomy	3694	Viridiplantae--Tracheophyta--Popultr	GCF_000002775.4	552806
+A092_Viridiplantae--Tracheophyta--Prosoal	Neltuma alba	Revised data, assembly taxid and supplied NCBI taxonomy	207710	Viridiplantae--Tracheophyta--Prosoal	GCF_004799145.1	248703
+A093_Viridiplantae--Tracheophyta--Prunupe	Prunus persica	Revised data, assembly taxid and supplied NCBI taxonomy	3760	Viridiplantae--Tracheophyta--Prunupe	GCF_000346465.2	255416
+A094_Viridiplantae--Tracheophyta--Quercsu	Quercus suber	Revised data, assembly taxid and supplied NCBI taxonomy	58331	Viridiplantae--Tracheophyta--Quercsu	GCF_002906115.1	80917
+A095_Viridiplantae--Tracheophyta--Raphasa	Raphanus sativus	Revised data, assembly taxid and supplied NCBI taxonomy	3726	Viridiplantae--Tracheophyta--Raphasa	GCF_000801105.1	19900
+A096_Viridiplantae--Tracheophyta--Ricinco	Ricinus communis	Revised data, assembly taxid and supplied NCBI taxonomy	3988	Viridiplantae--Tracheophyta--Ricinco	GCF_000151685.1	31411
+A097_Viridiplantae--Tracheophyta--Rosach	Rosa chinensis	Revised data, assembly taxid and supplied NCBI taxonomy	74649	Viridiplantae--Tracheophyta--Rosach	GCF_002994745.1	22201688
+A098_Viridiplantae--Tracheophyta--Selagmo	Selaginella moellendorffii	Revised data, assembly taxid and supplied NCBI taxonomy	88036	Viridiplantae--Tracheophyta--Selagmo	GCF_000143415.4	119796
+A099_Viridiplantae--Tracheophyta--Sesamin	Sesamum indicum	Revised data, assembly taxid and supplied NCBI taxonomy	4182	Viridiplantae--Tracheophyta--Sesamin	GCF_000512975.1	52214
+A100_Viridiplantae--Tracheophyta--Setarit	Setaria italica	Revised data, assembly taxid and supplied NCBI taxonomy	4555	Viridiplantae--Tracheophyta--Setarit	GCF_000263155.2	126273
+A101_Viridiplantae--Tracheophyta--Solanly	Solanum lycopersicum	Revised data, assembly taxid and supplied NCBI taxonomy	4081	Viridiplantae--Tracheophyta--Solanly	GCF_000188115.4	133207
+A102_Viridiplantae--Tracheophyta--Sorghbi	Sorghum bicolor	Revised data, assembly taxid and supplied NCBI taxonomy	4558	Viridiplantae--Tracheophyta--Sorghbi	GCF_000003195.3	1310030
+A103_Viridiplantae--Tracheophyta--Spinaol	Spinacia oleracea	Revised data, assembly taxid and supplied NCBI taxonomy	3562	Viridiplantae--Tracheophyta--Spinaol	GCF_002007265.1	42581
+A104_Viridiplantae--Tracheophyta--Tarenha	Tarenaya hassleriana	Revised data, assembly taxid and supplied NCBI taxonomy	28532	Viridiplantae--Tracheophyta--Tarenha	GCF_000463585.1	22358
+A105_Viridiplantae--Tracheophyta--Vitisvi	Vitis vinifera	Revised data, assembly taxid and supplied NCBI taxonomy	29760	Viridiplantae--Tracheophyta--Vitisvi	GCF_000003745.3	103092
+A106_Viridiplantae--Tracheophyta--Zeama	Zea mays	Revised data, assembly taxid and supplied NCBI taxonomy	4577	Viridiplantae--Tracheophyta--Zeama	GCF_000005005.2	1279966
+A107_Viridiplantae--Tracheophyta--Zizipju	Ziziphus jujuba	Revised data, assembly taxid and supplied NCBI taxonomy	326968	Viridiplantae--Tracheophyta--Zizipju	GCF_000826755.1	33947
+A108_Viridiplantae--Volvocaceae--Volvoca	Volvox carteri	Revised data, assembly taxid and supplied NCBI taxonomy	3067	Viridiplantae--Volvocaceae--Volvoca	GCF_000143455.1	43981
+A109_Axilococcus_clingmanii	Axilococcus clingmanii	Revised data, assembly taxid and supplied NCBI taxonomy	2511175	Axilococcus_clingmanii		65003
+A110_Chlorella_autotrophica	Chlorella vulgaris var. autotrophica	Revised data, assembly taxid and supplied NCBI taxonomy	296569	Chlorella_autotrophica		17389
+A111_Chlorococcum_oleofaciens	Chlorococcum oleofaciens	Revised data, assembly taxid and supplied NCBI taxonomy	44651	Chlorococcum_oleofaciens		33066
+A112_Chloroidium_BR1-10xG	Chloroidium sp. BR1	Revised data, assembly taxid and supplied NCBI taxonomy	2823961	Chloroidium_BR1-10xG		28920
+A113_Chromochloris_zofingiensis	Chromochloris zofingiensis	Revised data, assembly taxid and supplied NCBI taxonomy	31302	Chromochloris_zofingiensis		121680
+A114_Coccomyxa_simplex	Pseudococcomyxa simplex	Revised data, assembly taxid and supplied NCBI taxonomy	464287	Coccomyxa_simplex		89545
+A115_Cyanidium_caldarium	Cyanidium caldarium	Revised data, assembly taxid and supplied NCBI taxonomy	2771	Cyanidium_caldarium		13324
+A116_Desmodesmus_abundans	Desmodesmus abundans	Revised data, assembly taxid and supplied NCBI taxonomy	77547	Desmodesmus_abundans		23794
+A117_Nannochloris_eucaryotum	Picochlorum eukaryotum (nom. inval.)	Revised data, assembly taxid and supplied NCBI taxonomy	3188	Nannochloris_eucaryotum		71752
+A118_Neochloris_conjuncta	Neochloris conjuncta	Revised data, assembly taxid and supplied NCBI taxonomy	1521736	Neochloris_conjuncta		14238
+A119_Neochloris_oleoabundans	Ettlia oleoabundans	Revised data, assembly taxid and supplied NCBI taxonomy	1127754	Neochloris_oleoabundans		16182
+A120_Oocystis_polymorpha	Oocystis polymorpha	Revised data, assembly taxid and supplied NCBI taxonomy	1461600	Oocystis_polymorpha		11818
+A121_Pandorina_unicocca	Yamagishiella unicocca	Revised data, assembly taxid and supplied NCBI taxonomy	51707	Pandorina_unicocca		16429
+A122_Porphyridium_cruentum	Porphyridium cruentum	Revised data, assembly taxid and supplied NCBI taxonomy	2891951	Porphyridium_cruentum		11000
+A123_Scenedesmus_obliquus	Scenedesmus obliquus	Revised data, assembly taxid and supplied NCBI taxonomy	3088	Scenedesmus_obliquus		61834
+A124_Trebouxia_erici	Asterochloris erici	Revised data, assembly taxid and supplied NCBI taxonomy	60131	Trebouxia_erici		215402
