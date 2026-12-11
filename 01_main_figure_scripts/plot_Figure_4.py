@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Plot Main Figure 4 (Panels A-L, 12-panel ISO A4 Portrait):
+"""Plot Main Figure 4 (Panels A-L, 12-panel ISO A4 Printable + Caption Portrait, 595.28 x 700.00 pt, H/W = 1.176):
 - Panel A: Flagship AIH (PF04371) multi-kingdom ML phylogeny (177-tip radial overview + multi-pillar HGT evidence scorecard
   + 29-tip bacterial-outgroup-rooted ML phylogram highlighting both Chlamydomonas reinhardtii CrAIH1 and Arabidopsis thaliana AtAIH).
-- Panel B: Intact, seamless single-image AtAIH (AT5G08170) gene/isoform structure (unoccluded 7 d roots) and 7/30/60 d developmental phenotypes.
-- Panel C: Enlarged cellular polyamine metabolic schematic connecting Chlamydomonas and Arabidopsis.
+- Panel B: Intact, seamless single-image AtAIH (AT5G08170) gene/isoform structure (unoccluded 7 d roots) and 7/30/60 d developmental phenotypes at 1:1 native aspect ratio.
+- Panel C: Cellular polyamine metabolic schematic connecting Chlamydomonas and Arabidopsis.
 - Panel D: Enlarged transcript abundance (FPKM) bar-plot grid across 14 polyamine pathway genes.
-- Panels E-H: Enlarged 14 d seedling phenotypes (E, flush width with I) and compact boxplots of primary root length (F), lateral root count (G), and shoot area (H) across 7 abiotic regimes.
-- Panels I-L: Gapless 3-row 60 d adult pot composite (I: Control side, Control top, 30 C top) and compact boxplots of plant height (J), rosette area (K), and post-recovery area (L).
+- Panels E-H: 14 d seedling phenotypes (E, 1:1 native aspect ratio, flush width with I) and compact landscape boxplots of primary root length (F), lateral root count (G), and shoot area (H) across 7 abiotic regimes.
+- Panels I-L: Gapless 3-row 60 d adult pot composite (I: Control side, Control top, 30 C top, 1:1 native aspect ratio) and compact landscape boxplots of plant height (J), rosette area (K), and post-recovery area (L).
 Enforces 100% genuine Arial Narrow typography (Type3 == 0).
 """
 from __future__ import annotations
@@ -55,7 +55,7 @@ from svg_composer import INK_NS, SVG_NS, XLINK_NS, prefix_svg_ids, strip_dynamic
 
 FONT_DIR = Path("/System/Library/Fonts/Supplemental")
 A4_W_PT = 595.276
-A4_H_PT = 841.89
+A4_H_PT = 700.00   # H/W = 1.176 (fits ISO A4 portrait with page margins and multi-line caption)
 
 AIH_FILL = {"WT": "#64bccf", "AIH1": "#f0ca7c", "AIH2": "#75b544"}
 AIH_EDGE = {"WT": "#1b6f82", "AIH1": "#a67311", "AIH2": "#3a7316"}
@@ -364,7 +364,7 @@ def classify_29_tip(name: str) -> Tuple[str, str, str, str]:
     return grp, sp, acc, phylum
 
 
-def render_flagship_panel_a_svg(tree_dir: Path, out_svg: Path, w_pt: float = 226.0, h_pt: float = 260.0) -> None:
+def render_flagship_panel_a_svg(tree_dir: Path, out_svg: Path, w_pt: float = 326.0, h_pt: float = 228.0) -> None:
     register_arial_narrow()
     t177 = parse_newick_file(str(tree_dir / "AIH_Global_177Tips_MultiKingdom_IQTREE2_SHaLRT_UFBoot.treefile"))
     m177 = json.load((tree_dir / "AIH_Global_177Tips_Taxon_Metadata.json").open())
