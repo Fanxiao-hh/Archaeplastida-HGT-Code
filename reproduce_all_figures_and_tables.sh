@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Turnkey driver to verify or execute all 5 Main Figures (Figure 1-5),
-# all 25 Supplementary Figures (Figure S1-S25), and all 12 Supplementary Tables (Table S1-S12).
+# all 24 Supplementary Figures (Figure S1-S24), and all 12 Supplementary Tables (Table S1-S12).
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -25,7 +25,7 @@ if [[ "${MODE}" == "--verify-cli" ]]; then
     for f in "${REPO_ROOT}"/04_paper_downstream_statistics/*.py; do
         "${PYTHON_BIN}" "${f}" --help >/dev/null
     done
-    echo "[PASS] Verified CLI interfaces across all 5 Main Figures, 25 Supplementary Figures, 12 Supplementary Tables, and 6 downstream statistical helpers."
+    echo "[PASS] Verified CLI interfaces across all 5 Main Figures, 24 Supplementary Figures, 12 Supplementary Tables, and 6 downstream statistical helpers."
     exit 0
 fi
 

@@ -56,7 +56,7 @@ from PIL import Image
 
 BASE_IMETA = Path("data/local_inputs")
 BASE_DELIV = BASE_IMETA / "imeta_antigravity_live_revision" / "FIRST_PASS_DELIVERABLES"
-VAULT_DIR = BASE_DELIV / "02_Zero_Token_Figure_Code_and_Skill_Vault"
+VAULT_DIR = BASE_DELIV / "02_Figure_Code_Vault"
 ENGINE_DIR = VAULT_DIR / "_engine"
 ACROSS_SRC = ENGINE_DIR / "across_src"
 for _p in (str(ENGINE_DIR), str(ACROSS_SRC)):

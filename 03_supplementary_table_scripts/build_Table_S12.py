@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CLI Builder & Schema Validator for `Table_S12.xlsx` (Figures 4, 5, S9, S14-S25)."""
+"""CLI Builder & Schema Validator for `Table_S12.xlsx` (Figures 4, 5, S9, S14-S24)."""
 from __future__ import annotations
 
 import argparse
@@ -12,7 +12,7 @@ TABLE_ID = 'Table_S12'
 EXPECTED_SHEETS = '01_Curated_Knockout_Loci; 02_IQTREE_AU_Topology_Tests'
 EXPECTED_SHEET_LIST = ['01_Curated_Knockout_Loci', '02_IQTREE_AU_Topology_Tests']
 DESCRIPTION = '14 functionally assayed Chlamydomonas and Arabidopsis knockout loci with verified TAIR10/NASC allele assignments and Bounded_Transfer_Interval_Ma, plus 35 constrained 10,000-replicate RELL IQ-TREE AU topology tests.'
-FIGURES = 'Figures 4, 5, S9, S14-S25'
+FIGURES = 'Figures 4, 5, S9, S14-S24'
 
 
 def main() -> int:

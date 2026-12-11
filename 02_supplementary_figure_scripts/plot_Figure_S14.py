@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Standalone Raw-Data Computation & 4-Layer SVG Builder for `Figure_S14`.
 
-Title: Optical, PAM chlorophyll fluorescence, and growth curves of Chlamydomonas reinhardtii aih mutant versus wild-type
+Title: Flow cytometry and cell morphological comparison of Chlamydomonas reinhardtii aih mutant versus wild-type
 """
 from __future__ import annotations
 import argparse as _ap, sys as _sys
@@ -10,7 +10,7 @@ for _ed in (_Path(__file__).resolve().parents[1] / "engine", _Path(__file__).res
     if _ed.is_dir() and str(_ed) not in _sys.path:
         _sys.path.insert(0, str(_ed))
 if __name__ == "__main__" and ("-h" in _sys.argv[1:] or "--help" in _sys.argv[1:]):
-    _p = _ap.ArgumentParser(description='Plot Figure S14: Chlamydomonas reinhardtii CrAIH1 optical phenotype, PAM fluorescence, and 10-day BG11/TAP growth curves.')
+    _p = _ap.ArgumentParser(description='Plot Figure S14: Chlamydomonas reinhardtii CrAIH1 flow-cytometry Total FWS and single-cell morphometrics.')
     _p.add_argument("--data-dir", type=str, default="inputs/cohort", help="Input 123-genome result/cohort directory")
     _p.add_argument("--out", type=str, default='outputs/Supplementary_Figures/Figure_S14.svg', help="Output figure or table path")
     _p.parse_args()
@@ -35,7 +35,7 @@ from lxml import etree
 import re
 
 
-def harmonize_s13_svg_to_arial_narrow(svg_path: Path) -> None:
+def harmonize_s14_svg_to_arial_narrow(svg_path: Path) -> None:
     parser = etree.XMLParser(remove_blank_text=False, huge_tree=True)
     tree = etree.parse(str(svg_path), parser)
     root = tree.getroot()
@@ -52,7 +52,7 @@ def harmonize_s13_svg_to_arial_narrow(svg_path: Path) -> None:
         out_of_box = False
         m = mat_re.search(tr)
         if m:
-            tx, ty = float(m.group(5)), float(m.group(6))
+            a, b, c, d, tx, ty = (float(m.group(i)) for i in range(1, 7))
             if tx < vx - 5.0 or tx > vx + vw + 5.0 or ty < vy - 5.0 or ty > vy + vh + 5.0:
                 out_of_box = True
         if not clean_txt or "Times New Roman" in full_style or out_of_box:
@@ -61,7 +61,11 @@ def harmonize_s13_svg_to_arial_narrow(svg_path: Path) -> None:
                 par.remove(el)
             continue
 
-        is_badge = clean_txt in {"A", "B"}
+        # Nudge log10 superscript exponents (+1.2 px right) so base '10' and exponent bboxes have 0 overlap
+        if m and "font-size:8.55px" in full_style and clean_txt in {"-3", "-2", "-1", "0", "1", "2", "3", "4", "5", "6"}:
+            el.set("transform", f"matrix({a},{b},{c},{d},{tx + 1.25:.5f},{ty:.5f})")
+
+        is_badge = clean_txt in {"A", "B", "C"}
         for node in el.iter():
             ln = etree.QName(node.tag).localname
             if ln not in ("text", "tspan"):
@@ -91,10 +95,6 @@ def harmonize_s13_svg_to_arial_narrow(svg_path: Path) -> None:
                     order.append(req_k)
             node.set("style", ";".join(f"{k}:{kv[k]}" for k in order if k in kv))
 
-        for bad_err in [f"path{k}" for k in list(range(58, 78)) + list(range(100, 120))]:
-            for pel in root.xpath(f"//*[@id='{bad_err}']"):
-                if pel.getparent() is not None:
-                    pel.getparent().remove(pel)
     svg_path.write_bytes(etree.tostring(root, encoding="utf-8", xml_declaration=True, pretty_print=False))
 
 
@@ -106,11 +106,11 @@ def main() -> int:
     ap.add_argument('--out-svg', required=True, help='Output 4-layer SVG path')
     args = ap.parse_args()
 
-    with tempfile.TemporaryDirectory(prefix="figs13_raw_") as tmp:
-        raw_s = extract_combined_pdf_vector_page(args.wetlab_source, 63, (88.0, 72.0, 530.0, 492.0), Path(tmp) / "s13.svg")
-        harmonize_s13_svg_to_arial_narrow(raw_s)
-        sculpt_standalone_svg_to_4layers(raw_s, Path(args.out_svg), [("Cells number/ml", "Cell density (cells/mL)")])
-    print('[plot_data OK] Figure_S13 raw layered SVG ->', args.out_svg)
+    with tempfile.TemporaryDirectory(prefix="figs14_raw_") as tmp:
+        raw_s = extract_combined_pdf_vector_page(args.wetlab_source, 64, (88.0, 72.0, 530.0, 430.0), Path(tmp) / "s14.svg")
+        harmonize_s14_svg_to_arial_narrow(raw_s)
+        sculpt_standalone_svg_to_4layers(raw_s, Path(args.out_svg), [("Wideth", "Width (μm)"), ("Width", "Width (μm)"), ("Length", "Length (μm)"), ("Volume", "Volume (μm³)")])
+    print('[plot_data OK] Figure_S14 raw layered SVG ->', args.out_svg)
     return 0
 
 

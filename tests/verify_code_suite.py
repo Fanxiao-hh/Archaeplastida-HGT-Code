@@ -48,7 +48,7 @@ def main() -> int:
     for i in range(1, 6):
         if not (REPO_ROOT / "01_main_figure_scripts" / f"plot_Figure_{i}.py").is_file():
             errors.append(f"Missing plot_Figure_{i}.py")
-    for i in range(1, 26):
+    for i in range(1, 25):
         if not (REPO_ROOT / "02_supplementary_figure_scripts" / f"plot_Figure_S{i}.py").is_file():
             errors.append(f"Missing plot_Figure_S{i}.py")
     for i in range(1, 13):
@@ -100,7 +100,7 @@ def main() -> int:
         "cli_entrypoints_verified": cli_tested,
         "shell_scripts_verified": len(sh_files),
         "main_figure_scripts": 5,
-        "supplementary_figure_scripts": 25,
+        "supplementary_figure_scripts": 24,
         "supplementary_table_scripts": 12,
         "downstream_stat_scripts": 6,
         "total_files_scanned": len(all_files),

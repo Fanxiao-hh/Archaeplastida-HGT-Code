@@ -59,7 +59,7 @@ ICONS_PNG_JSON = (
     BASE_DELIV
     / "04_Public_Raw_Data_and_Code_Deposition_Package/02_Frozen_Figure_Reproduction_Code/Figure_S1/code/bio_icons_600dpi_png.json"
 )
-BENCH_IN_DIR = BASE_DELIV / "02_Zero_Token_Figure_Code_and_Skill_Vault/Figure_2/outputs"
+BENCH_IN_DIR = BASE_DELIV / "02_Figure_Code_Vault/Figure_2/outputs"
 
 V4_DIR = BASE_DELIV / "00_Version_History_Comparison/v4_Harmonized_LargerFont_FigureS1_Dec07/Supplementary_Figures"
 SUB_SUPP_DIR = BASE_DELIV / "01_Submission_Ready_Package/Supplementary_Figures"

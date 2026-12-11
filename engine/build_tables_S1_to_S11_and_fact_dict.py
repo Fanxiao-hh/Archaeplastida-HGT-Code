@@ -55,7 +55,7 @@ FX_LATEST = WS_ACROSS / "FX_test_archaeplastida124_latest_format"
 DATA_FINAL = WS_ACROSS / "data_arch124_final"
 LIVE_REV = BASE_IMETA / "imeta_antigravity_live_revision"
 DELIV_TABLES = LIVE_REV / "FIRST_PASS_DELIVERABLES" / "01_Submission_Ready_Package" / "Supplementary_Tables"
-ENGINE_DIR = LIVE_REV / "FIRST_PASS_DELIVERABLES" / "02_Zero_Token_Figure_Code_and_Skill_Vault" / "_engine"
+ENGINE_DIR = LIVE_REV / "FIRST_PASS_DELIVERABLES" / "02_Figure_Code_Vault" / "_engine"
 FACT_JSON = ENGINE_DIR / "SINGLE_SOURCE_FACT_DICTIONARY.json"
 
 FORBIDDEN_RE = re.compile(r"\b(?:panplant_hgt_pipeline|HGTStar|ml_gene_tree|rooted_nesting|MSMH_OUT|donor_msmh|EXCLUDED_DRAFT_ID|9999999|Excluded_Cobiont_Draft)\b", re.I)

@@ -54,7 +54,7 @@ from PIL import Image
 from scipy import stats as scipy_stats
 
 BASE_DELIV = Path("data/imeta_revision_inputs")
-VAULT_DIR = BASE_DELIV / "02_Zero_Token_Figure_Code_and_Skill_Vault"
+VAULT_DIR = BASE_DELIV / "02_Figure_Code_Vault"
 S10_CODE_DIR = VAULT_DIR / "Figure_S10" / "code"
 ENGINE_DIR = VAULT_DIR / "_engine"
 ACROSS_SRC = ENGINE_DIR / "across_src"

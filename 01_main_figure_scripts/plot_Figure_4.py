@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
-"""Plot Main Figure 4 (Panels A-M, 13-panel ISO A4 Portrait):
+"""Plot Main Figure 4 (Panels A-L, 12-panel ISO A4 Portrait):
 - Panel A: Flagship AIH (PF04371) multi-kingdom ML phylogeny (177-tip radial overview + multi-pillar HGT evidence scorecard
   + 29-tip bacterial-outgroup-rooted ML phylogram highlighting both Chlamydomonas reinhardtii CrAIH1 and Arabidopsis thaliana AtAIH).
-- Panel B: AtAIH (AT5G08170) gene/isoform structure (unoccluded 7 d roots) and 7/30/60 d developmental phenotypes.
-- Panel C: Ternary Gene Ontology distribution across WT, AIH8544 (aih1), and AIH8941 (aih2).
-- Panel D: Enlarged and horizontally expanded cellular polyamine metabolic schematic connecting Chlamydomonas and Arabidopsis.
-- Panel E: Transcript abundance (FPKM) across 14 polyamine pathway genes.
-- Panels F-I: 14 d seedling phenotypes (F) and compact boxplots of primary root length (G), lateral root count (H), and shoot area (I) across 7 abiotic regimes.
-- Panels J-M: Gapless 3-row 60 d adult pot composite (J: Control side, Control top, 30 C top) and compact boxplots of plant height (K), rosette area (L), and post-recovery area (M).
+- Panel B: Intact, seamless single-image AtAIH (AT5G08170) gene/isoform structure (unoccluded 7 d roots) and 7/30/60 d developmental phenotypes.
+- Panel C: Enlarged cellular polyamine metabolic schematic connecting Chlamydomonas and Arabidopsis.
+- Panel D: Enlarged transcript abundance (FPKM) bar-plot grid across 14 polyamine pathway genes.
+- Panels E-H: Enlarged 14 d seedling phenotypes (E, flush width with I) and compact boxplots of primary root length (F), lateral root count (G), and shoot area (H) across 7 abiotic regimes.
+- Panels I-L: Gapless 3-row 60 d adult pot composite (I: Control side, Control top, 30 C top) and compact boxplots of plant height (J), rosette area (K), and post-recovery area (L).
 Enforces 100% genuine Arial Narrow typography (Type3 == 0).
 """
 from __future__ import annotations
@@ -25,7 +24,7 @@ for _ed in (
 
 if __name__ == "__main__" and ("-h" in _sys.argv[1:] or "--help" in _sys.argv[1:]):
     _p = _ap.ArgumentParser(
-        description="Plot Main Figure 4 (Panels A-M): Flagship AIH 177/29-tip ML phylogeny, multi-pillar HGT evidence, expanded polyamine pathway, and 7-regime abiotic stress validation."
+        description="Plot Main Figure 4 (Panels A-L): Flagship AIH 177/29-tip ML phylogeny, intact 7/30/60 d phenotypes, polyamine pathway, enlarged 14-gene FPKM grid, and 7-regime abiotic stress validation."
     )
     _p.add_argument("--data-dir", type=str, default="inputs/cohort", help="Input 123-genome result/cohort directory")
     _p.add_argument("--out", type=str, default="outputs/Main_Figures/Figure_4.svg", help="Output figure path")
@@ -604,7 +603,7 @@ def render_flagship_panel_a_svg(tree_dir: Path, out_svg: Path, w_pt: float = 226
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Plot Main Figure 4 (Panels A-M).")
+    ap = argparse.ArgumentParser(description="Plot Main Figure 4 (Panels A-L).")
     ap.add_argument("--data-dir", type=str, default="inputs/cohort")
     ap.add_argument("--tree-dir", type=str, default="inputs/cohort/curated_highlight_trees")
     ap.add_argument("--out", type=str, default="outputs/Main_Figures/Figure_4.svg")

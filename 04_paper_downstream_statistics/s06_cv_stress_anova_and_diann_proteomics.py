@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Downstream Experimental & Proteomics Helper for Figures 4, 5B–I, S14–S15, S23–S24 & Tables S11–S12:
+"""Downstream Experimental & Proteomics Helper for Figures 4, 5B–I, S14, S23–S24 & Tables S11–S12:
 1. Automated ruler-calibrated (12.0 px = 1.0 mm) seedling root skeletonization, shoot green-area segmentation,
    and adult pot-rim-calibrated (10-cm scale) morphometrics across control and 6 abiotic stress regimes,
-   with two-way Genotype x Treatment ANOVA and one-way ANOVA + Tukey's HSD (Figures 4G-N, S23).
-2. Chlamydomonas CrAIH1 PAM chlorophyll fluorescence & flow-cytometry cell-size statistics (Figures S14-S15),
+   with two-way Genotype x Treatment ANOVA and one-way ANOVA + Tukey's HSD (Figures 4E-L, S23).
+2. Chlamydomonas CrAIH1 flow-cytometry single-cell ellipsoid morphometrics (Figure S14),
    12-locus / 20-line Arabidopsis knockout regressions (Figure 5B-C, Figure S24), and DIA-NN quantitative
    proteomics normalization across 6 carbon-energy pathways (Figure 5D-I).
 """
@@ -68,7 +68,7 @@ def analyze_diann_matrix(pg_tsv: Path, wt_cols: List[str], ko_cols: List[str]) -
 
 
 def main() -> int:
-    p = argparse.ArgumentParser(description="Computer-vision 7-regime stress morphometrics (ANOVA/Tukey) and DIA-NN 6-pathway proteomics helper (Figures 4, 5, S14-S15, S23-S24).")
+    p = argparse.ArgumentParser(description="Computer-vision 7-regime stress morphometrics (ANOVA/Tukey) and DIA-NN 6-pathway proteomics helper (Figures 4, 5, S14, S23-S24).")
     p.add_argument("--plate-image", type=str, default=None, help="Optional seedling plate image to segment (12.0 px = 1.0 mm)")
     p.add_argument("--diann-tsv", type=str, default=None, help="Optional DIA-NN protein matrix TSV")
     p.add_argument("--wt-cols", type=str, default=None, help="Comma-separated WT column names")
