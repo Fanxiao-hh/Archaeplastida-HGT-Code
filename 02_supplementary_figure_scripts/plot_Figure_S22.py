@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Standalone 0-Token Raw-Data Computation & 4-Layer SVG Builder for `Figure_S21`.
+"""Standalone Raw-Data Computation & 4-Layer SVG Builder for `Figure_S22`.
 
-Title: Multi-kingdom rooted phylogeny, domain structure, and Arabidopsis mutant phenotype of GS2 / GSL05 (AT4G03550)
-LLM / API Token Cost: 0
+Title: Multi-kingdom rooted phylogeny, domain structure, and Arabidopsis mutant phenotype of GS1 / GSL11 (AT3G59100)
 """
 from __future__ import annotations
 import argparse as _ap, sys as _sys
@@ -11,7 +10,7 @@ for _ed in (_Path(__file__).resolve().parents[1] / "engine", _Path(__file__).res
     if _ed.is_dir() and str(_ed) not in _sys.path:
         _sys.path.insert(0, str(_ed))
 if __name__ == "__main__" and ("-h" in _sys.argv[1:] or "--help" in _sys.argv[1:]):
-    _p = _ap.ArgumentParser(description='Plot Figure S22: Rooted multi-kingdom ML tree, AU test, domain model, and mutant phenotype of GS2 / GSL05 (AT4G03550).')
+    _p = _ap.ArgumentParser(description='Plot Figure S22: Rooted multi-kingdom ML tree, AU test, domain model, and mutant phenotype of GS1 / GSL11 (AT3G59100).')
     _p.add_argument("--data-dir", type=str, default="inputs/cohort", help="Input 123-genome result/cohort directory")
     _p.add_argument("--out", type=str, default='outputs/Supplementary_Figures/Figure_S22.svg', help="Output figure or table path")
     _p.parse_args()
@@ -400,14 +399,14 @@ def write_updated_caption(au: Dict[str, str], n_tips: int, caption_path: Path) -
     age_ma = au["AcquisitionNodeAge_Ma"]
     donor = au["DonorLineage"].replace("_", " ")
     sampling = au["TaxonSampling"].replace("_", " ")
-    fig_num = "Figure_S21".replace("Figure_", "Figure ")
+    fig_num = "Figure_S20".replace("Figure_", "Figure ")
 
     lines = [
-        f"# {fig_num}. Multi-kingdom rooted phylogeny, domain architecture, and *Arabidopsis thaliana* mutant phenotype of *GS2* / *GSL05* (`AT4G03550`)",
+        f"# {fig_num}. Multi-kingdom rooted phylogeny, domain architecture, and *Arabidopsis thaliana* mutant phenotype of *GS1* / *GSL11* (`AT3G59100`)",
         "",
-        f"**A.** Rooted rectangular maximum-likelihood (`IQ-TREE` v2.4.0, `LG+G4`) phylogeny of β-glucan synthase-like 5 / callose synthase 12 (*GS2* / *GSL05*, `AT4G03550`; `{n_tips}` homolog tips across `{sites}` trimmed amino acid sites; taxonomic sampling: `{sampling}`), computed on the finalized 123-genome Archaeplastida cohort (`13/13` functionally validated *A. thaliana* loci retained). Background shading and branch colors indicate major taxonomic lineages, and the focal *A. thaliana* query protein is highlighted in bold red within the plant recipient clade (inferred donor lineage: {donor}; acquisition node age: `~{age_ma} Ma`). In 10,000-replicate `RELL` approximately unbiased (`AU`) topology constraint testing (`Table S10` and `Table S12`), the unconstrained HGT topology ($H_1$) significantly rejected hierarchical vertical Tree-of-Life monophyly ($H_0$) with $\\Delta\\ln L = {d_lnl:,.2f}$ and $p\\text{{-AU}}(H_0) = {p_au}$.",
+        f"**A.** Rooted rectangular maximum-likelihood (`IQ-TREE` v2.4.0, `LG+G4`) phylogeny of β-glucan synthase-like 11 / callose synthase 11 (*GS1* / *GSL11*, `AT3G59100`; `{n_tips}` homolog tips across `{sites}` trimmed amino acid sites; taxonomic sampling: `{sampling}`), computed on the finalized 123-genome Archaeplastida cohort (`13/13` functionally validated *A. thaliana* loci retained). Background shading and branch colors indicate major taxonomic lineages, and the focal *A. thaliana* query protein is highlighted in bold red within the plant recipient clade (inferred donor lineage: {donor}; acquisition node age: `~{age_ma} Ma`). In 10,000-replicate `RELL` approximately unbiased (`AU`) topology constraint testing (`Table S10` and `Table S12`), the unconstrained HGT topology ($H_1$) significantly rejected hierarchical vertical Tree-of-Life monophyly ($H_0$) with $\\Delta\\ln L = {d_lnl:,.2f}$ and $p\\text{{-AU}}(H_0) = {p_au}$.",
         "",
-        f"**B.** Phenotypic characterization of homozygous T-DNA insertion mutant `MT-7279` (`N687279` / `SALK_200226C`) compared with wild-type (`WT`) *A. thaliana* (`10 cm` scale bar), with the protein domain architecture (`FKS1 dom1` and `Glucan_synthase` domains) and T-DNA insertion site (red arrow) shown beneath the photographs.",
+        f"**B.** Phenotypic characterization of homozygous T-DNA insertion mutant `MT-1811` (`N661811` / `SALK_022651C`) compared with wild-type (`WT`) *A. thaliana* (`10 cm` scale bar), with the protein domain architecture (`Vta1`, `FKS1 dom1`, and `Glucan_synthase` domains) and T-DNA insertion site (red arrow) shown beneath the photographs.",
         "",
     ]
     txt = "\n".join(lines)
@@ -419,7 +418,7 @@ def write_updated_caption(au: Dict[str, str], n_tips: int, caption_path: Path) -
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="0-Token Raw-Data -> 4-Layer SVG Builder for Figure_S21")
+    ap = argparse.ArgumentParser(description="Raw-Data -> 4-Layer SVG Builder for Figure_S20")
     ap.add_argument("--data-dir", default="", help="Optional raw dataset directory override")
     ap.add_argument("--au-tsv", default="", help="Optional IQ_TREE_AU_TEST_SUMMARY.tsv override")
     ap.add_argument("--wetlab-source", default="", help="Optional wet-lab TIF/PDF source override")
@@ -434,28 +433,28 @@ def main() -> int:
         eff_data_dir = str(CLEAN_ARCH123_DIR)
 
     ddir, _ds, tax, _aux = resolve_data_and_tax(eff_data_dir)
-    verify_clean_cohort_locus(ddir, "AT4G03550")
+    verify_clean_cohort_locus(ddir, "AT3G59100")
     au_map = load_au_summary(args.au_tsv, eff_data_dir)
-    au = au_map["AT4G03550"]
-    tp = resolve_tree_file("GS2_AT4G03550__Viridiplantae--Streptophyta--Arabidopsis_thaliana.A044_NP_192264.1@@3702.rooted.nwk", eff_data_dir)
+    au = au_map["AT3G59100"]
+    tp = resolve_tree_file("GS1_AT3G59100__Viridiplantae--Streptophyta--Arabidopsis_thaliana.A044_NP_191469.3@@3702.rooted.nwk", eff_data_dir)
 
     work_tmp_parent = os.environ.get("TMPDIR") or str(SLOT_DIR / "outputs" / ".tmp_stage")
     Path(work_tmp_parent).mkdir(parents=True, exist_ok=True)
 
-    pfx = "figure_s21"
-    bid = "badge_figure_s21"
+    pfx = "figure_s20"
+    bid = "badge_figure_s20"
     header_specs = {
         bid: [
-            ("GS2", True, True),
+            ("GS1", True, True),
             (" / ", True, False),
-            ("GSL05", True, True),
-            (" (AT4G03550)", False, False),
+            ("GSL11", True, True),
+            (" (AT3G59100)", False, False),
         ]
     }
 
-    with tempfile.TemporaryDirectory(prefix="figure_s21_raw_", dir=work_tmp_parent) as tmp:
+    with tempfile.TemporaryDirectory(prefix="figure_s20_raw_", dir=work_tmp_parent) as tmp:
         tdir = Path(tmp)
-        tsvg = tdir / "tree_figure_s21.svg"
+        tsvg = tdir / "tree_figure_s20.svg"
         n_tips = render_clean_tree_svg(
             tree_path=tp,
             tax=tax,
@@ -465,7 +464,7 @@ def main() -> int:
             leaf_fontsize_pt=2.95,
             highlight_substrings=("Arabidopsis",),
         )
-        plate_png = extract_clean_right_plate(args.wetlab_source, 71, 0.638, tdir / "plate_figure_s21.png")
+        plate_png = extract_clean_right_plate(args.wetlab_source, 70, 0.592, tdir / "plate_figure_s20.png")
         panels = [
             {
                 "type": "svg",
@@ -485,7 +484,7 @@ def main() -> int:
                 "id": bid,
                 "x": 32,
                 "y": 21,
-                "text": "GS2 / GSL05 (AT4G03550)",
+                "text": "GS1 / GSL11 (AT3G59100)",
                 "font_family": "Arial Narrow",
                 "fontsize": 11.2,
                 "bold": False,
@@ -493,7 +492,7 @@ def main() -> int:
             },
             {
                 "type": "image",
-                "id": "plate_figure_s21",
+                "id": "plate_figure_s20",
                 "path": plate_png,
                 "x": 688,
                 "y": 56,
@@ -504,15 +503,15 @@ def main() -> int:
                 "label_y": 21,
                 "label_size": 15.0,
             },
-        ] + []
+        ] + [{'type': 'rect_mask', 'id': 'mask_s20_protein_len', 'x': 838.18, 'y': 547.71, 'w': 78.82, 'h': 11.01, 'fill': '#ffffff', 'top_layer': True}, {'type': 'badge', 'id': 'typo_patch_s20_protein_len', 'x': 839.5, 'y': 556.2, 'text': 'protein length (aa)', 'font_family': 'Arial Narrow', 'fontsize': 8.4, 'bold': False, 'fg': '#0f172a'}]
 
         out_svg_p = Path(args.out_svg)
         compose_svg_panels(canvas_w=1120.0, canvas_h=720.0, panels=panels, out_svg=out_svg_p)
         enforce_arial_narrow_and_italic_headers(out_svg_p, header_specs)
 
-    cap_p = Path(args.caption_out) if args.caption_out else (SLOT_DIR / "outputs" / "Figure_S21_caption_updated.md")
+    cap_p = Path(args.caption_out) if args.caption_out else (SLOT_DIR / "outputs" / "Figure_S20_caption_updated.md")
     write_updated_caption(au, n_tips, cap_p)
-    print("[plot_data OK] Figure_S21 raw layered SVG ->", args.out_svg)
+    print("[plot_data OK] Figure_S20 raw layered SVG ->", args.out_svg)
     return 0
 
 

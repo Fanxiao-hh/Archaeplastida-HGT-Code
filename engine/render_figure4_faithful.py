@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Faithful zero-token renderer for Figure 4.
+"""Faithful renderer for Figure 4.
 
 Composites clean 123-genome M3 quantitative data and 100% genuine Arial Narrow
 typography directly onto the lossless author artwork template extracted from

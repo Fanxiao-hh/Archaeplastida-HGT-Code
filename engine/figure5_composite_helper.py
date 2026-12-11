@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standalone 0-Token Raw-Data Computation & 4-Layer Vector Restorer for `Figure_6`.
+"""Standalone Raw-Data Computation & 4-Layer Vector Restorer for `Figure_6`.
 
 Restores Dr. Ye's full-page Original Main Figure 5 (`data/external_assay_inputs
 CombinedPDF p.45) as Main `Figure_6`:
@@ -718,7 +718,7 @@ def build_composite_figure6_svg(panel_a_svg: Path, orig_mroot: etree._Element, b
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="0-Token Vector Restorer & Raw-Data Builder for Main Figure 6")
+    ap = argparse.ArgumentParser(description="Vector Restorer & Raw-Data Builder for Main Figure 6")
     ap.add_argument("--data-dir", default="", help="Clean 123-genome dataset directory")
     ap.add_argument("--au-tsv", default="", help="Unused CLI compatibility option")
     ap.add_argument("--wetlab-source", default="", help="Optional path to original Figure5.pdf master")

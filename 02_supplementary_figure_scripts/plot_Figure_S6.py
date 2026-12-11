@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Standalone 0-Token Raw-Data Computation & 4-Layer SVG Builder for `Figure_S5`.
+"""Standalone Raw-Data Computation & 4-Layer SVG Builder for `Figure_S6`.
 
 Reproduces Original iMeta Figure S5 / TU100Pro Figure S8 (`CombinedPDF.pdf` p.53):
 Phylogenetic distribution of orthologous groups (OGs) and outward homologs (`asDonor` HGT, `inclusive` cohort)
 across 123 quality-controlled Archaeplastida genomes and external kingdoms/phyla, in 100% Arial Narrow,
 uppercase A/B/C badges, clean italic species binomials, and zero AI banner titles.
-LLM / API Token Cost: 0
 """
 from __future__ import annotations
 import argparse as _ap, sys as _sys
@@ -51,7 +50,7 @@ def _load_s4_module():
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="0-Token Raw-Data -> 4-Layer SVG Builder for Figure_S5")
+    ap = argparse.ArgumentParser(description="Raw-Data -> 4-Layer SVG Builder for Figure_S5")
     ap.add_argument("--data-dir", default="", help="Optional raw dataset directory override")
     ap.add_argument("--au-tsv", default="", help="Unused CLI compatibility option")
     ap.add_argument("--wetlab-source", default="", help="Unused CLI compatibility option")

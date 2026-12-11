@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Standalone 0-Token Raw-Data Computation & 4-Layer SVG Builder for `Figure_S13`.
+"""Standalone Raw-Data Computation & 4-Layer SVG Builder for `Figure_S14`.
 
 Title: Optical, PAM chlorophyll fluorescence, and growth curves of Chlamydomonas reinhardtii aih mutant versus wild-type
-LLM / API Token Cost: 0
 """
 from __future__ import annotations
 import argparse as _ap, sys as _sys
@@ -100,7 +99,7 @@ def harmonize_s13_svg_to_arial_narrow(svg_path: Path) -> None:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description='0-Token Raw-Data -> 4-Layer SVG Builder')
+    ap = argparse.ArgumentParser(description='Raw-Data -> 4-Layer SVG Builder')
     ap.add_argument('--data-dir', default='', help='Optional raw dataset directory override')
     ap.add_argument('--au-tsv', default='', help='Optional IQ_TREE_AU_TEST_SUMMARY.tsv override')
     ap.add_argument('--wetlab-source', default='', help='Optional wet-lab TIF/PDF source override')

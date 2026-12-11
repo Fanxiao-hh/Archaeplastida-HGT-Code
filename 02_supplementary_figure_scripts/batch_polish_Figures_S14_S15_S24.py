@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic Zero-Token Builder for `Figure_S13_v2`, `Figure_S14_v2`, and `Figure_S22_v2`
+"""Deterministic Builder for `Figure_S13_v2`, `Figure_S14_v2`, and `Figure_S22_v2`
 in `FIRST_PASS_DELIVERABLES/00_Version_History_Comparison/v11_Supp_S9v4_S11_to_S21_Dec08/`.
 
 - `Figure_S13_v2`: Fixes vertical & flush-right alignment of y-tick `0` on `BG11` and `TAP` growth curves in Panel B

@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Standalone 0-Token Raw-Data Computation & 4-Layer SVG Builder for `Figure_S2`.
+"""Standalone Raw-Data Computation & 4-Layer SVG Builder for `Figure_S3`.
 
 Reproduces Original iMeta Figure S2 (vector reference `data/external_assay_inputs S3.pdf`):
 Phylogenetic distribution of endosymbiotic gene transfer (`EGT asReceptor`, `inclusive` exogenous cohort)
 across every evolutionary node of the finalized 123-genome Archaeplastida species tree, in 100% Arial Narrow,
 with clean italic species binomials and zero AI banner titles.
-LLM / API Token Cost: 0
 """
 from __future__ import annotations
 import argparse as _ap, sys as _sys
@@ -345,7 +344,7 @@ def render_clean_nodepie(
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="0-Token Raw-Data -> 4-Layer SVG Builder for Figure_S2")
+    ap = argparse.ArgumentParser(description="Raw-Data -> 4-Layer SVG Builder for Figure_S2")
     ap.add_argument("--data-dir", default="", help="Optional raw dataset directory override")
     ap.add_argument("--au-tsv", default="", help="Unused CLI compatibility option")
     ap.add_argument("--wetlab-source", default="", help="Unused CLI compatibility option")

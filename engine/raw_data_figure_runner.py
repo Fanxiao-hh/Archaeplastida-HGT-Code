@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Raw-Data Figure Recomputation Helpers for the 28 Per-Figure Zero-Token Vaults.
+"""Raw-Data Figure Recomputation Helpers for the 28 Per-Figure Vaults.
 
 Every function computes fresh from input data tables (`--data-dir`, `--au-tsv`, `--wetlab-source`)
 into a clean temporary working directory with zero reliance on pre-rendered SVGs.

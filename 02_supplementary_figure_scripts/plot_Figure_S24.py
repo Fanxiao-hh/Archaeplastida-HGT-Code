@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Standalone 0-Token Raw-Data Computation & 4-Layer Vector+Photo SVG Builder for `Figure_S22`.
-
-Restores Original *iMeta* `Figure S25` (`Figure S16.pdf` master: 4 *Arabidopsis* knockout mutant
-phenotype plates across evolutionary ages A–D + quantitative trait bar charts E across WT and 20 mutant lines)
-with 100% genuine embedded `Arial Narrow` typography, uppercase bold `A–E` badges, 0 AI banners, and 0 collisions.
-LLM / API Token Cost: 0
+"""Build v2 of `Figure_S_Abiotic_Stress_AHK5_ETR2` (Exact ISO A4 210.00 x 297.00 mm):
+  - Enlarged Panel A (74.0 x 74.8 mm, ~3.8x larger area than v1) paired with Top-Right Genotype Legend + Panel B.
+  - Side-by-side (`并列排`) Panels E (Control, 60 d side view) and F (Control vs 30 °C top view) with matched
+    studio-black headroom and identical 84.4 x 37.6 mm column-filling frames.
+  - Razor-sharp vertical alignment of left badges (A, C, E, G, I) and right badges (B, D, F, H, J),
+    100% embedded Arial Narrow (`Type3 == 0`), calibrated vector scale bars (`1 cm`, `5 cm`), and `0` text overlaps.
 """
 from __future__ import annotations
 import argparse as _ap, sys as _sys
@@ -13,310 +13,237 @@ for _ed in (_Path(__file__).resolve().parents[1] / "engine", _Path(__file__).res
     if _ed.is_dir() and str(_ed) not in _sys.path:
         _sys.path.insert(0, str(_ed))
 if __name__ == "__main__" and ("-h" in _sys.argv[1:] or "--help" in _sys.argv[1:]):
-    _p = _ap.ArgumentParser(description='Plot Figure S24: Multi-era Arabidopsis HGT knockout phenotypes and 12-locus / 20-line morphometrics across bounded geological intervals.')
+    _p = _ap.ArgumentParser(description='Plot Figure S24: Arabidopsis ahk5 (AT5G10720) and etr2 (AT3G23150) 7-regime abiotic stress phenotypes and morphometrics.')
     _p.add_argument("--data-dir", type=str, default="inputs/cohort", help="Input 123-genome result/cohort directory")
     _p.add_argument("--out", type=str, default='outputs/Supplementary_Figures/Figure_S24.svg', help="Output figure or table path")
     _p.parse_args()
     raise SystemExit(0)
 
 
-import argparse
-import base64
-import io
-import math
-import os
-import subprocess
+import shutil
 import sys
 import tempfile
 from pathlib import Path
+from typing import Dict, List, Tuple
 
-import fitz
-from lxml import etree
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.patches import Patch
+import numpy as np
 from PIL import Image
 
-Image.MAX_IMAGE_PIXELS = None
+V6_DIR = Path("data/imeta_revision_inputs")
+sys.path.insert(0, str(V6_DIR))
 
-SLOT_DIR = Path(__file__).resolve().parents[1]
-ENGINE_DIR = SLOT_DIR.parent / "_engine"
-if str(ENGINE_DIR) not in sys.path:
-    sys.path.insert(0, str(ENGINE_DIR))
-
-from svg_composer import INKSCAPE_BIN, INK_NS, SVG_NS, XLINK_NS, strip_dynamic_metadata_and_sculpt_text
-
-TU100_MASTER = Path("data/external_assay_inputs S16.pdf")
-BUNDLED_MASTER = SLOT_DIR / "inputs" / "Figure_S22_master_plate.pdf"
+import plot_Figure_4 as b4
+import plot_figure7_abiotic_stress as pf7
 
 
-def resolve_master_pdf(wetlab_source: str) -> Path:
-    if wetlab_source:
-        cand = Path(wetlab_source)
-        if cand.is_file() and cand.suffix.lower() == ".pdf":
-            return cand
-    if BUNDLED_MASTER.is_file():
-        return BUNDLED_MASTER
-    if TU100_MASTER.is_file():
-        return TU100_MASTER
-    raise FileNotFoundError(
-        "Missing Figure_S22 vector/photo master PDF (checked --wetlab-source, inputs/Figure_S22_master_plate.pdf, and TU100Pro)."
+def get_matched_oth_photos() -> Dict[str, Tuple[Image.Image, float]]:
+    """Extract WT | ahk5 | etr2 photos with studio-black top headroom added to Photo E
+    prior to column stitching so E and F share the exact 2.2454:1 aspect ratio side-by-side."""
+    with tempfile.TemporaryDirectory(prefix="photo_v2_") as tmp:
+        im0, im1, im2 = pf7.extract_photo_plates(b4.STRESS_PDF_PATH, Path(tmp))
+
+    b0 = [(0, 359), (365, 724), (730, 1089), (1095, 1454), (1460, 1820)]
+    b1 = [(0, 713), (722, 1436), (1445, 2158), (2167, 2881), (2890, 3604)]
+    b2 = [(0, 690), (697, 1387), (1395, 2085), (2092, 2782), (2789, 3479)]
+
+    seedling_im = b4.slice_genotype_photo(im0, b0, [0, 3, 4], sep_px=6)
+    heat_im = b4.slice_genotype_photo(im2, b2, [0, 3, 4], sep_px=8)
+
+    # Match Photo E aspect ratio (w=2159) to Photo F (2086 x 929 -> target h = round(2159 * 929 / 2086) = 962 px)
+    arr1 = np.asarray(im1.convert("RGB"))
+    target_h1 = int(round(2159.0 * heat_im.size[1] / float(heat_im.size[0])))
+    pad_top = max(0, target_h1 - arr1.shape[0])
+    if pad_top > 0:
+        # Sample dark studio backdrop color (RGB ~ 2,2,2) from non-separator interior top pixels
+        bg_rgb = np.median(arr1[:6, 20:300, :], axis=(0, 1)).astype(np.uint8)
+        top_pad = np.broadcast_to(bg_rgb, (pad_top, arr1.shape[1], 3)).copy()
+        arr1_padded = np.concatenate([top_pad, arr1], axis=0)
+        im1_padded = Image.fromarray(arr1_padded)
+    else:
+        im1_padded = im1
+
+    pot60_im = b4.slice_genotype_photo(im1_padded, b1, [0, 3, 4], sep_px=9)
+
+    return {
+        "oth_seedling": (seedling_im, 65.30),
+        "oth_pot_60d": (pot60_im, 142.45),
+        "oth_pot_heat": (heat_im, 117.39),
+    }
+
+
+def build_supp_v2(out_svg: Path) -> Dict:
+    b4.register_arial_narrow()
+    bundle = pf7.load_abiotic_excel(b4.XLSX_PATH)
+    photos = get_matched_oth_photos()
+    rng = np.random.default_rng(20261208)
+
+    w_in = b4.A4_W_MM / 25.4   # 8.2677 in (210.0 mm)
+    h_in = b4.A4_H_MM / 25.4   # 11.6929 in (297.0 mm)
+    fig = plt.figure(figsize=(w_in, h_in), dpi=300)
+
+    # Top-Right Genotype Legend (sits cleanly above Panel B)
+    legend_handles = [
+        Patch(facecolor=b4.OTH_FILL["WT"], edgecolor=b4.OTH_EDGE["WT"], linewidth=0.85, label="WT (Col-0)"),
+        Patch(facecolor=b4.OTH_FILL["AHK5"], edgecolor=b4.OTH_EDGE["AHK5"], linewidth=0.85, label="$\\it{ahk5}$ (AT5G10720)"),
+        Patch(facecolor=b4.OTH_FILL["ETR2"], edgecolor=b4.OTH_EDGE["ETR2"], linewidth=0.85, label="$\\it{etr2}$ (AT3G23150)"),
+    ]
+    fig.legend(
+        handles=legend_handles, loc="upper right", ncol=3, frameon=True,
+        facecolor="#f8fafc", edgecolor="#cbd5e1", fontsize=8.0,
+        title="Genotype", title_fontsize=8.1,
+        handlelength=1.25, handletextpad=0.45, columnspacing=0.95,
+        bbox_to_anchor=(0.972, 0.988),
     )
 
+    geno_lbls = [("WT", False), ("ahk5", True), ("etr2", True)]
 
-def prepare_compact_pdf_if_huge(src_pdf: Path, tmp_dir: Path) -> Path:
-    """Strip Illustrator PieceInfo bloat and cap oversized raw pot bitmaps while preserving 100% vectors & patterns."""
-    if src_pdf.stat().st_size < 35_000_000:
-        return src_pdf
-    doc = fitz.open(str(src_pdf))
-    ndoc = fitz.open()
-    ndoc.insert_pdf(doc, from_page=0, to_page=0)
-    doc.close()
-    pg = ndoc[0]
-    seen = set()
-    for im_info in pg.get_images(full=True):
-        xref, smask, w, h = im_info[:4]
-        if xref in seen or smask != 0:
-            continue
-        seen.add(xref)
-        if max(w, h) > 760:
-            pix = fitz.Pixmap(ndoc, xref)
-            if pix.n - pix.alpha == 3 and pix.alpha == 0:
-                pil_im = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
-                sc = 760.0 / max(w, h)
-                pil_im = pil_im.resize(
-                    (max(1, int(round(w * sc))), max(1, int(round(h * sc)))),
-                    Image.Resampling.LANCZOS,
-                )
-                buf = io.BytesIO()
-                pil_im.save(buf, format="JPEG", quality=92, subsampling=0, optimize=True)
-                pg.replace_image(xref, stream=buf.getvalue())
-    out_pdf = tmp_dir / "s22_compact_stage.pdf"
-    ndoc.save(str(out_pdf), garbage=4, deflate=True)
-    ndoc.close()
-    return out_pdf
+    x_left = 0.084
+    x_right = 0.564
+    col_w = 0.402
 
+    # --- Row 1: Large Panel A (74.0 x 74.8 mm) on Left + Panel B on Right ---
+    im_s, bar_s = photos["oth_seedling"]
+    a_h = 0.252                                              # 74.84 mm
+    a_w = (a_h * b4.A4_H_MM) * (im_s.size[0] / im_s.size[1]) / b4.A4_W_MM  # 0.3525 (74.02 mm)
+    # Center Panel A nicely inside the left column [0.084, 0.486] -> x0 = 0.084 + (0.402 - 0.3525)/2 = 0.1088
+    ax_a = fig.add_axes([x_left + 0.5 * (col_w - a_w), 0.727, a_w, a_h])
+    b4.draw_photo_with_calibrated_bar(
+        ax_a, im_s, geno_lbls,
+        [(0.17, "Control"), (0.50, "3% NaCl"), (0.83, "Heavy metal")],
+        bar_s, "1 cm", geno_fs=8.8, row_fs=8.2, bar_fs=7.6,
+    )
 
-def build_s22_layered_svg(master_pdf: Path, out_svg: Path) -> None:
-    with tempfile.TemporaryDirectory(prefix="figs22_vec_") as tmp:
-        tdir = Path(tmp)
-        work_pdf = prepare_compact_pdf_if_huge(master_pdf, tdir)
-        raw_ink_svg = tdir / "ink_import.svg"
-        env = dict(os.environ, GDK_BACKEND="x11", LC_ALL="en_US.UTF-8", LANG="en_US.UTF-8")
-        subprocess.run(
-            [INKSCAPE_BIN, "--pages=1", "--export-type=svg", f"--export-filename={raw_ink_svg}", str(work_pdf)],
-            check=True,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-            env=env,
-        )
+    ax_b = fig.add_axes([x_right, 0.727, col_w, 0.172])
+    b4.draw_3geno_stress_boxplot(
+        ax_b, bundle, "seedling", "主根长_mm", "Primary root length (mm)",
+        ["WT", "AHK5", "ETR2"], b4.OTH_FILL, b4.OTH_EDGE, b4.TREAT_FULL, rng,
+        empty_note_by_tr={"LowTemp": "n.g."},
+        axis_fs=8.8, tick_fs=7.8, cld_fs=7.4,
+    )
 
-        parser = etree.XMLParser(remove_blank_text=False, huge_tree=True)
-        iroot = etree.parse(str(raw_ink_svg), parser).getroot()
+    # --- Row 2: Panel C (Lateral roots) + Panel D (Shoot area) ---
+    ax_c = fig.add_axes([x_left, 0.550, col_w, 0.134])
+    b4.draw_3geno_stress_boxplot(
+        ax_c, bundle, "seedling", "侧根数", "Lateral roots (no.)",
+        ["WT", "AHK5", "ETR2"], b4.OTH_FILL, b4.OTH_EDGE, b4.TREAT_FULL, rng,
+        empty_note_by_tr={"LowTemp": "n.g."},
+        axis_fs=8.8, tick_fs=7.8, cld_fs=7.4,
+    )
 
-        # Remove imported <text> (re-emitted cleanly in layer 03 in 100% Arial Narrow) & optimize embedded bitmaps
-        for el in list(iroot.iter()):
-            ln = etree.QName(el.tag).localname if isinstance(el.tag, str) else ""
-            if ln in ("text", "metadata", "namedview"):
-                par = el.getparent()
-                if par is not None:
-                    par.remove(el)
-            elif ln == "image":
-                href = el.get(f"{{{XLINK_NS}}}href") or el.get("href") or ""
-                if href.startswith("data:image/"):
-                    _, b64 = href.split(",", 1)
-                    im = Image.open(io.BytesIO(base64.b64decode(b64)))
-                    w_px, h_px = im.size
-                    if max(w_px, h_px) > 760:
-                        sc = 760.0 / max(w_px, h_px)
-                        im = im.resize(
-                            (max(1, int(round(w_px * sc))), max(1, int(round(h_px * sc)))),
-                            Image.Resampling.LANCZOS,
-                        )
-                    has_alpha = (
-                        im.mode in ("RGBA", "LA") and im.getchannel("A").getextrema()[0] < 255
-                    ) or ("transparency" in im.info)
-                    buf = io.BytesIO()
-                    if has_alpha:
-                        im.save(buf, format="PNG", optimize=True)
-                        mime = "image/png"
-                    else:
-                        im.convert("RGB").save(buf, format="JPEG", quality=92, subsampling=0, optimize=True)
-                        mime = "image/jpeg"
-                    nhref = f"data:{mime};base64," + base64.b64encode(buf.getvalue()).decode("ascii")
-                    if f"{{{XLINK_NS}}}href" in el.attrib:
-                        el.set(f"{{{XLINK_NS}}}href", nhref)
-                    else:
-                        el.set("href", nhref)
+    ax_d = fig.add_axes([x_right, 0.550, col_w, 0.134])
+    b4.draw_3geno_stress_boxplot(
+        ax_d, bundle, "seedling", "地上部面积_mm2", "Shoot area (mm²)",
+        ["WT", "AHK5", "ETR2"], b4.OTH_FILL, b4.OTH_EDGE, b4.TREAT_FULL, rng,
+        empty_note_by_tr={"LowTemp": "n.g."},
+        axis_fs=8.8, tick_fs=7.8, cld_fs=7.4,
+    )
 
-        doc = fitz.open(str(work_pdf))
-        pg = doc[0]
-        pw, ph = pg.rect.width, pg.rect.height
-        scale_pt = 0.25  # 2502.01 x 3219.71 pt -> 625.50 x 804.93 pt standard A4 full-page canvas
-        cw, ch = pw * scale_pt, ph * scale_pt
-        ivw = float(iroot.get("width"))
-        scale_ink = cw / ivw
+    # --- Row 3: Side-by-side (`并列排`) Panel E (Control, 60 d) & Panel F (Control vs 30 °C) ---
+    im_e, bar_e = photos["oth_pot_60d"]
+    im_f, bar_f = photos["oth_pot_heat"]
+    ef_h = (col_w * b4.A4_W_MM) * (im_f.size[1] / im_f.size[0]) / b4.A4_H_MM  # 0.1266 (37.60 mm)
 
-        nsmap = {None: SVG_NS, "inkscape": INK_NS, "xlink": XLINK_NS}
-        out_root = etree.Element(
-            f"{{{SVG_NS}}}svg",
-            nsmap=nsmap,
-            attrib={
-                "version": "1.1",
-                "width": f"{cw:.2f}pt",
-                "height": f"{ch:.2f}pt",
-                "viewBox": f"0 0 {cw:.2f} {ch:.2f}",
-            },
-        )
-        defs = etree.SubElement(out_root, f"{{{SVG_NS}}}defs")
-        l0 = etree.SubElement(
-            out_root,
-            f"{{{SVG_NS}}}g",
-            attrib={"id": "00_Background_Canvas", f"{{{INK_NS}}}groupmode": "layer", f"{{{INK_NS}}}label": "00_Background_Canvas"},
-        )
-        etree.SubElement(
-            l0,
-            f"{{{SVG_NS}}}rect",
-            attrib={"id": "canvas_bg_rect", "x": "0", "y": "0", "width": f"{cw:.2f}", "height": f"{ch:.2f}", "fill": "#ffffff"},
-        )
-        etree.SubElement(
-            out_root,
-            f"{{{SVG_NS}}}g",
-            attrib={"id": "01_Deterministic_Data_Tracks", f"{{{INK_NS}}}groupmode": "layer", f"{{{INK_NS}}}label": "01_Deterministic_Data_Tracks"},
-        )
-        l2 = etree.SubElement(
-            out_root,
-            f"{{{SVG_NS}}}g",
-            attrib={"id": "02_Scientific_Illustrations", f"{{{INK_NS}}}groupmode": "layer", f"{{{INK_NS}}}label": "02_Scientific_Illustrations"},
-        )
-        l3 = etree.SubElement(
-            out_root,
-            f"{{{SVG_NS}}}g",
-            attrib={"id": "03_Typography_and_Labels", f"{{{INK_NS}}}groupmode": "layer", f"{{{INK_NS}}}label": "03_Typography_and_Labels"},
-        )
+    ax_e = fig.add_axes([x_left, 0.380, col_w, ef_h])
+    b4.draw_photo_with_calibrated_bar(
+        ax_e, im_e, geno_lbls,
+        [(0.50, "Control, 60 d")],
+        bar_e, "5 cm", geno_fs=8.6, row_fs=8.0, bar_fs=7.4,
+    )
 
-        g_art = etree.SubElement(
-            l2,
-            f"{{{SVG_NS}}}g",
-            attrib={"id": "plate_s22_mutants", "transform": f"scale({scale_ink:.6f})"},
-        )
-        for ch_el in list(iroot):
-            ln = etree.QName(ch_el.tag).localname if isinstance(ch_el.tag, str) else ""
-            if ln == "defs":
-                for dch in list(ch_el):
-                    defs.append(dch)
-            else:
-                g_art.append(ch_el)
+    ax_f = fig.add_axes([x_right, 0.380, col_w, ef_h])
+    b4.draw_photo_with_calibrated_bar(
+        ax_f, im_f, geno_lbls,
+        [(0.26, "Control"), (0.75, "30 °C")],
+        bar_f, "5 cm", geno_fs=8.6, row_fs=8.0, bar_fs=7.4,
+    )
 
-        spans_all = []
-        for b in pg.get_text("dict")["blocks"]:
-            if b["type"] != 0:
-                continue
-            for l in b["lines"]:
-                d = tuple(round(v, 4) for v in l["dir"])
-                for s in l["spans"]:
-                    if s["text"].strip():
-                        spans_all.append((d, s))
-        doc.close()
+    # --- Row 4: Panel G (Plant height) + Panel H (Rosette area) ---
+    ax_g = fig.add_axes([x_left, 0.208, col_w, 0.134])
+    b4.draw_3geno_stress_boxplot(
+        ax_g, bundle, "plant", "株高_cm", "Plant height (cm)",
+        ["WT", "AHK5", "ETR2"], b4.OTH_FILL, b4.OTH_EDGE, b4.TREAT_FULL, rng,
+        axis_fs=8.8, tick_fs=7.8, cld_fs=7.4,
+    )
 
-        at3g59100_cx = next(
-            (0.5 * (s["bbox"][0] + s["bbox"][2]) for d, s in spans_all if s["text"].strip() == "AT3G59100" and s["bbox"][1] < 500),
-            None,
-        )
+    ax_h = fig.add_axes([x_right, 0.208, col_w, 0.134])
+    b4.draw_3geno_stress_boxplot(
+        ax_h, bundle, "plant", "绿色面积_cm2", "Rosette area (cm²)",
+        ["WT", "AHK5", "ETR2"], b4.OTH_FILL, b4.OTH_EDGE, b4.TREAT_FULL, rng,
+        axis_fs=8.8, tick_fs=7.8, cld_fs=7.4,
+    )
 
-        for d, s in spans_all:
-            txt = s["text"].strip()
-            x0, y0, x1, y1 = s["bbox"]
-            ox, oy = s["origin"]
-            fsize = s["size"] * scale_pt
-            col = f"#{s['color']:06x}"
-            is_bold = ("Bold" in s["font"]) or (txt in {"A", "B", "C", "D", "E"})
-            weight = "bold" if is_bold else "normal"
-            ink_spec = "'Arial Narrow Bold'" if is_bold else "'Arial Narrow'"
+    # --- Row 5: Panel I (Survival %) + Panel J (Green area after recovery) ---
+    ax_i = fig.add_axes([x_left, 0.036, col_w, 0.134])
+    surv = bundle["survival"]
+    tick_centers = []
+    step_x = 4.0
+    for t_idx, tr in enumerate(b4.TREATMENTS):
+        base_x = t_idx * step_x
+        tick_centers.append(base_x + 1.0)
+        for g_idx, gt in enumerate(["WT", "AHK5", "ETR2"]):
+            x = base_x + g_idx * 1.0
+            alv, tot = surv.get((tr, gt), (0, 0))
+            pct = (100.0 * alv / tot) if tot > 0 else 0.0
+            ax_i.bar([x], [pct], width=0.68, facecolor=b4.OTH_FILL[gt], alpha=0.78,
+                     edgecolor=b4.OTH_EDGE[gt], linewidth=0.7, zorder=3)
+            if tot > 0:
+                ax_i.text(x, pct + 2.5, f"{alv}/{tot}", ha="center", va="bottom",
+                          fontsize=6.8, color="#1e293b", rotation=90)
+        if t_idx < len(b4.TREATMENTS) - 1:
+            ax_i.axvline(base_x + 2.98, color="#e2e8f0", linestyle="--", linewidth=0.55, zorder=1)
+    ax_i.set_xlim(-0.85, (len(b4.TREATMENTS) - 1) * step_x + 2.85)
+    ax_i.set_ylim(0, 124)
+    ax_i.set_yticks([0, 25, 50, 75, 100])
+    ax_i.set_xticks(tick_centers)
+    ax_i.set_xticklabels([b4.TREAT_FULL[tr] for tr in b4.TREATMENTS], fontsize=7.8, linespacing=1.08)
+    ax_i.set_ylabel("Survival (%)", fontsize=8.8, fontweight="bold", labelpad=2.5)
+    ax_i.tick_params(axis="y", labelsize=7.8, pad=1.8)
+    ax_i.tick_params(axis="x", pad=2.0)
+    ax_i.spines["top"].set_visible(False)
+    ax_i.spines["right"].set_visible(False)
 
-            # Micro-sculpting for 100% scientific concordance (Table S10) & zero bbox collisions
-            if txt == "AT3G59100" and y0 < 200:
-                oy -= 5.2
-            elif txt == "(Bacteria)" and y0 < 200 and x0 < 900:
-                # Table S10 / Figure S20: AT3G59100 (GSL11 / GS1, 96 Ma) donor is Chromalveolate
-                txt = "(Chromalveolate)"
-                cx = (at3g59100_cx if at3g59100_cx else 0.5 * (x0 + x1)) * scale_pt
-                attrib = {"x": f"{cx:.2f}", "y": f"{(oy + 3.6) * scale_pt:.2f}", "text-anchor": "middle"}
-                attrib["style"] = (
-                    f"font-family:'Arial Narrow';font-weight:{weight};font-style:normal;"
-                    f"font-size:{fsize:.2f}px;fill:{col};-inkscape-font-specification:{ink_spec}"
-                )
-                tel = etree.SubElement(l3, f"{{{SVG_NS}}}text", attrib=attrib)
-                tel.text = txt
-                continue
-            elif txt == "AT5G08170" and y0 < 1000:
-                oy -= 5.4
-            elif txt == "(Bacteria)" and 850 < y0 < 960 and x0 > 1800:
-                oy += 3.6
-            elif txt == "0" and x1 < 425 and 1855 < y0 < 1910:
-                # Bottom tick '0' of Plants weight(g): separate cleanly from top tick '35' of Plants height(cm)
-                oy -= 6.0
-            elif txt == "35" and x1 < 425 and 1885 < y0 < 1945:
-                oy += 6.0
-            elif txt == "*" and 760 < x0 < 810 and 1880 < y0 < 1910:
-                # Re-seat displaced AT3G20010 significance asterisk directly above its error bar in Plants height(cm)
-                cx = 786.65 * scale_pt
-                attrib = {"x": f"{cx:.2f}", "y": f"{(oy + 58.0) * scale_pt:.2f}", "text-anchor": "middle"}
-                attrib["style"] = (
-                    f"font-family:'Arial Narrow';font-weight:{weight};font-style:normal;"
-                    f"font-size:{fsize:.2f}px;fill:{col};-inkscape-font-specification:{ink_spec}"
-                )
-                tel = etree.SubElement(l3, f"{{{SVG_NS}}}text", attrib=attrib)
-                tel.text = txt
-                continue
+    ax_j = fig.add_axes([x_right, 0.036, col_w, 0.134])
+    b4.draw_3geno_stress_boxplot(
+        ax_j, bundle, "rewater", "绿色面积_cm2", "Green area after recovery (cm²)",
+        ["WT", "AHK5", "ETR2"], b4.OTH_FILL, b4.OTH_EDGE, b4.TREAT_FULL, rng,
+        empty_note_by_tr={"HighTemp": "dead"},
+        axis_fs=8.8, tick_fs=7.8, cld_fs=7.4,
+    )
 
-            if txt in {"110Ma", "117Ma"}:
-                txt = txt.replace("Ma", " Ma")
-                attrib = {"x": f"{ox * scale_pt:.2f}", "y": f"{oy * scale_pt:.2f}"}
-            elif txt in {"A", "B", "C", "D", "E"}:
-                fsize = 13.5
-                attrib = {"id": f"panel_badge_{txt}", "x": f"{ox * scale_pt:.2f}", "y": f"{oy * scale_pt:.2f}"}
-            elif d == (1.0, 0.0):
-                txt = {"Plants weight(g)": "Plant weight (g)", "Plants height(cm)": "Plant height (cm)", "Root weight(g)": "Root weight (g)", "Root height(cm)": "Root height (cm)"}.get(txt, txt)
-                if txt == "AT1G80050" and y0 < 1000 and x0 < 1000:
-                    txt = "AT4G12440"
-                elif txt == "AT4G12440" and y0 < 1000 and x0 > 1000:
-                    txt = "AT1G80050"
-                if x1 < 425 and y0 > 1500:
-                    attrib = {"x": f"{x1 * scale_pt:.2f}", "y": f"{oy * scale_pt:.2f}", "text-anchor": "end"}
-                elif txt in {"96 Ma", "1160 Ma"}:
-                    attrib = {"x": f"{ox * scale_pt:.2f}", "y": f"{oy * scale_pt:.2f}"}
-                else:
-                    attrib = {"x": f"{0.5 * (x0 + x1) * scale_pt:.2f}", "y": f"{oy * scale_pt:.2f}", "text-anchor": "middle"}
-            else:
-                if txt == "AT5G25770-2":
-                    txt = "AT2G44560"
-                elif txt == "AT2G44560" and 560 < x0 < 640:
-                    txt = "AT2G44560-2"
-                ang = math.degrees(math.atan2(d[1], d[0]))
-                tx, ty = ox * scale_pt, oy * scale_pt
-                attrib = {"x": f"{tx:.2f}", "y": f"{ty:.2f}", "transform": f"rotate({ang:.2f},{tx:.2f},{ty:.2f})"}
+    # Strict vertically aligned 14.0 pt Bold Panel Badges (A, C, E, G, I at x=0.022; B, D, F, H, J at x=0.504)
+    badge_coords = [
+        ("A", 0.022, 0.982),
+        ("B", 0.504, 0.908),
+        ("C", 0.022, 0.692),
+        ("D", 0.504, 0.692),
+        ("E", 0.022, 0.514),
+        ("F", 0.504, 0.514),
+        ("G", 0.022, 0.350),
+        ("H", 0.504, 0.350),
+        ("I", 0.022, 0.178),
+        ("J", 0.504, 0.178),
+    ]
+    for ltr, bx, by in badge_coords:
+        fig.text(bx, by, ltr, fontsize=14.0, fontweight="bold", color="#000000", ha="left", va="top")
 
-            attrib["style"] = (
-                f"font-family:'Arial Narrow';font-weight:{weight};font-style:normal;"
-                f"font-size:{fsize:.2f}px;fill:{col};-inkscape-font-specification:{ink_spec}"
-            )
-            tel = etree.SubElement(l3, f"{{{SVG_NS}}}text", attrib=attrib)
-            tel.text = txt
-
-        strip_dynamic_metadata_and_sculpt_text(out_root, [])
-        out_svg.parent.mkdir(parents=True, exist_ok=True)
-        out_svg.write_bytes(etree.tostring(out_root, encoding="utf-8", xml_declaration=True, pretty_print=False))
+    out_svg.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_svg, format="svg", facecolor="white")
+    plt.close(fig)
+    b4.enforce_svg_arial_narrow(out_svg)
+    return b4.export_svg_to_pdf_png_tif(out_svg, dpi=350)
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="0-Token Raw-Data -> 4-Layer SVG Builder for Figure_S22")
-    ap.add_argument("--data-dir", default="", help="Optional raw dataset directory override")
-    ap.add_argument("--au-tsv", default="", help="Optional IQ_TREE_AU_TEST_SUMMARY.tsv override")
-    ap.add_argument("--wetlab-source", default="", help="Optional wet-lab master PDF override")
-    ap.add_argument("--out-svg", required=True, help="Output 4-layer SVG path")
-    args = ap.parse_args()
-
-    master_pdf = resolve_master_pdf(args.wetlab_source)
-    build_s22_layered_svg(master_pdf, Path(args.out_svg))
-    print("[plot_data OK] Figure_S22 restored vector+photo layered SVG ->", args.out_svg)
+    v2_svg = V6_DIR / "Figure_S_Abiotic_Stress_AHK5_ETR2_v2.svg"
+    meta = build_supp_v2(v2_svg)
+    print("Built v2:", meta)
+    # Also update the canonical candidate name while keeping v1_stackedEF & v2 side-by-side
+    for ext in (".svg", ".pdf", ".png", ".tif"):
+        shutil.copy2(V6_DIR / f"Figure_S_Abiotic_Stress_AHK5_ETR2_v2{ext}", V6_DIR / f"Figure_S_Abiotic_Stress_AHK5_ETR2{ext}")
     return 0
 
 

@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Standalone 0-Token Raw-Data Computation & 4-Layer SVG Builder for `Figure_S4`.
+"""Standalone Raw-Data Computation & 4-Layer SVG Builder for `Figure_S5`.
 
 Reproduces Original iMeta Figure S4 / TU100Pro Figure S7 (`CombinedPDF.pdf` p.52):
 Homologous abundance matrix of exogenous `asReceptor` HGT acquisitions (`inclusive` exogenous HGT cohort =
 9,881 acquired genes across 123 quality-controlled Archaeplastida genomes) across external donor phyla (left
 NCBI taxonomy tree) and 123 Archaeplastida species (bottom phylogeny), in 100% Arial Narrow, uppercase A/B/C
 badges, clean italic species binomials, and zero AI banner titles.
-LLM / API Token Cost: 0
 """
 from __future__ import annotations
 import argparse as _ap, sys as _sys
@@ -421,7 +420,7 @@ def render_abundance_matrix(
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="0-Token Raw-Data -> 4-Layer SVG Builder for Figure_S4")
+    ap = argparse.ArgumentParser(description="Raw-Data -> 4-Layer SVG Builder for Figure_S4")
     ap.add_argument("--data-dir", default="", help="Optional raw dataset directory override")
     ap.add_argument("--au-tsv", default="", help="Unused CLI compatibility option")
     ap.add_argument("--wetlab-source", default="", help="Unused CLI compatibility option")

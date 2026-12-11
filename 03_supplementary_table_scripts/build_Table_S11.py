@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CLI Builder & Schema Validator for `Table_S11.xlsx` (Figures 4, 5, S14-S24)."""
+"""CLI Builder & Schema Validator for `Table_S11.xlsx` (Figures 4, 5, S14-S25)."""
 from __future__ import annotations
 
 import argparse
@@ -12,7 +12,7 @@ TABLE_ID = 'Table_S11'
 EXPECTED_SHEETS = 'Table_S11_Mutant_Primers'
 EXPECTED_SHEET_LIST = ['Table_S11_Mutant_Primers']
 DESCRIPTION = 'Verified genotyping and T-DNA left-border primers (LBb1.3 / LBa1) for Chlamydomonas reinhardtii CrAIH1 and Arabidopsis thaliana SALK/NASC knockout lines (33 primer records, TAIR10 coordinate-verified).'
-FIGURES = 'Figures 4, 5, S14-S24'
+FIGURES = 'Figures 4, 5, S14-S25'
 
 
 def main() -> int:

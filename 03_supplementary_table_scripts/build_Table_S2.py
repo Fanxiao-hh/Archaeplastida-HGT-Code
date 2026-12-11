@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CLI Builder & Schema Validator for `Table_S2.xlsx` (Figures 2, S1B-G, S23)."""
+"""CLI Builder & Schema Validator for `Table_S2.xlsx` (Figures 2, S1B-G)."""
 from __future__ import annotations
 
 import argparse
@@ -12,7 +12,7 @@ TABLE_ID = 'Table_S2'
 EXPECTED_SHEETS = '00_Benchmark_Datasets_Summary; 00b_All_Benchmark_Loci_Catalog; 01_Executive_5Step_Summary; 02_CORE_Spec_123Genomes; 03_M1M4_27Regimes_Pareto; 04_CrossLineage_11Cohorts; 06_10Factor_Param_Ablation; 07_Prefilter_35Grid_Audit; 08_Curated_34Families_Trace; 09_Reverse_Direction_24; 10_IQ_TREE_35_AU_Tests; 11_timeHGT_16Clade_Medians; 12_timeHGT_296_Dated_Loci; 13_Contamination_StressTest; 14_Decoy_38Regime_Matrix'
 EXPECTED_SHEET_LIST = ['00_Benchmark_Datasets_Summary', '00b_All_Benchmark_Loci_Catalog', '01_Executive_5Step_Summary', '02_CORE_Spec_123Genomes', '03_M1M4_27Regimes_Pareto', '04_CrossLineage_11Cohorts', '06_10Factor_Param_Ablation', '07_Prefilter_35Grid_Audit', '08_Curated_34Families_Trace', '09_Reverse_Direction_24', '10_IQ_TREE_35_AU_Tests', '11_timeHGT_16Clade_Medians', '12_timeHGT_296_Dated_Loci', '13_Contamination_StressTest', '14_Decoy_38Regime_Matrix']
 DESCRIPTION = 'Unified 15-sheet M1-M4 Dual-Scope benchmark validation suite: 17 empirical benchmark datasets (1,122 loci, Mucidula mucida Basidiomycota verified), 27 parameter regimes, 11 cross-lineage cohorts (350/439 = 79.7%), 16 dated clades (rho = 0.958) & 296 dated loci, 35 IQ-TREE AU tests, and Quercus suber 451-locus decoy decontamination.'
-FIGURES = 'Figures 2, S1B-G, S23'
+FIGURES = 'Figures 2, S1B-G'
 
 
 def main() -> int:

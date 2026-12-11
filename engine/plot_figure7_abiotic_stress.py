@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic 0-Token Data-Driven Renderer for Main Figure 7 (Arabidopsis Abiotic Stress Panels A–J).
+"""Deterministic Data-Driven Renderer for Main Figure 7 (Arabidopsis Abiotic Stress Panels A–J).
 
 Directly computes all 7 quantitative panels (B, C, D, G, H, I, J) from raw single-seedling and single-pot
 measurements in `拟南芥胁迫表型量化结果.xlsx` (including live within-treatment one-way ANOVA + Tukey HSD compact
@@ -476,7 +476,7 @@ def render_figure7_svg(xlsx_path: Path, photo_pdf_path: Path, out_svg: Path, cac
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="0-Token Data-Driven Renderer for Main Figure 7 (Panels A–J)")
+    ap = argparse.ArgumentParser(description="Data-Driven Renderer for Main Figure 7 (Panels A–J)")
     ap.add_argument("--data-dir", default="data/imeta_revision_inputs", help="Directory containing 拟南芥胁迫表型量化结果.xlsx")
     ap.add_argument("--xlsx", default="", help="Explicit path to 拟南芥胁迫表型量化结果.xlsx")
     ap.add_argument("--photo-pdf", default="", help="Explicit path to 主图_Figure_拟南芥胁迫表型(1).pdf")

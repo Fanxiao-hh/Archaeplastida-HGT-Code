@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Standalone 0-Token Raw-Data Computation & 4-Layer SVG Builder for `Figure_S8`.
+"""Standalone Raw-Data Computation & 4-Layer SVG Builder for `Figure_S9`.
 
 Title: Multi-kingdom rooted phylogenies of representative horizontally transferred carbonic anhydrases (βCA1–βCA4)
-LLM / API Token Cost: 0
 """
 from __future__ import annotations
 import argparse as _ap, sys as _sys
@@ -397,7 +396,7 @@ def write_updated_caption(au_map: Dict[str, Dict[str, str]], tip_counts: Dict[st
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="0-Token Raw-Data -> 4-Layer SVG Builder for Figure_S8")
+    ap = argparse.ArgumentParser(description="Raw-Data -> 4-Layer SVG Builder for Figure_S8")
     ap.add_argument("--data-dir", default="", help="Optional raw dataset directory override")
     ap.add_argument("--au-tsv", default="", help="Optional IQ_TREE_AU_TEST_SUMMARY.tsv override")
     ap.add_argument("--wetlab-source", default="", help="Optional wet-lab TIF/PDF source override")

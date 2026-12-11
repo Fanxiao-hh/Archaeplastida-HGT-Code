@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Standalone 0-Token entry point for Figure_4."""
+"""Standalone entry point for Figure_4."""
 from __future__ import annotations
 import argparse as _ap, sys as _sys
 from pathlib import Path as _Path

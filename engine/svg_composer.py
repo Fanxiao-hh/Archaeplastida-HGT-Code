@@ -2,7 +2,7 @@
 """Deterministic SVG Composer, Namespace-Safe ID Prefixing, Text Micro-Sculptor & Inkscape 1.4.4 Action Exporter.
 
 Guarantees:
-1. 0 LLM tokens; 100% deterministic output (PYTHONHASHSEED=0, stripped <metadata>/<dc:date>, canonical XML).
+1. 100% deterministic output (PYTHONHASHSEED=0, stripped <metadata>/<dc:date>, canonical XML).
 2. Collision-free multi-SVG composition by prefixing all id="..." and url(#...) / xlink:href="#..." per child SVG.
 3. Inkscape 4-layer semantic structure (00_Background_Canvas .. 03_Typography_and_Labels).
 4. Explicit Inkscape 1.4.4 `--vacuum-defs --actions=...` CLI execution + W3C XML + PyMuPDF Type3 == 0 + Forbidden-Term == 0 gates.
