@@ -274,6 +274,11 @@ def build_s22_layered_svg(master_pdf: Path, out_svg: Path) -> None:
                 fsize = 13.5
                 attrib = {"id": f"panel_badge_{txt}", "x": f"{ox * scale_pt:.2f}", "y": f"{oy * scale_pt:.2f}"}
             elif d == (1.0, 0.0):
+                txt = {"Plants weight(g)": "Plant weight (g)", "Plants height(cm)": "Plant height (cm)", "Root weight(g)": "Root weight (g)", "Root height(cm)": "Root height (cm)"}.get(txt, txt)
+                if txt == "AT1G80050" and y0 < 1000 and x0 < 1000:
+                    txt = "AT4G12440"
+                elif txt == "AT4G12440" and y0 < 1000 and x0 > 1000:
+                    txt = "AT1G80050"
                 if x1 < 425 and y0 > 1500:
                     attrib = {"x": f"{x1 * scale_pt:.2f}", "y": f"{oy * scale_pt:.2f}", "text-anchor": "end"}
                 elif txt in {"96 Ma", "1160 Ma"}:
@@ -281,6 +286,10 @@ def build_s22_layered_svg(master_pdf: Path, out_svg: Path) -> None:
                 else:
                     attrib = {"x": f"{0.5 * (x0 + x1) * scale_pt:.2f}", "y": f"{oy * scale_pt:.2f}", "text-anchor": "middle"}
             else:
+                if txt == "AT5G25770-2":
+                    txt = "AT2G44560"
+                elif txt == "AT2G44560" and 560 < x0 < 640:
+                    txt = "AT2G44560-2"
                 ang = math.degrees(math.atan2(d[1], d[0]))
                 tx, ty = ox * scale_pt, oy * scale_pt
                 attrib = {"x": f"{tx:.2f}", "y": f"{ty:.2f}", "transform": f"rotate({ang:.2f},{tx:.2f},{ty:.2f})"}

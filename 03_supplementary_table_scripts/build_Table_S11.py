@@ -10,7 +10,8 @@ import openpyxl
 
 TABLE_ID = 'Table_S11'
 EXPECTED_SHEETS = 'Table_S11_Mutant_Primers'
-DESCRIPTION = 'Genotyping and RT-qPCR primers for Chlamydomonas reinhardtii and Arabidopsis thaliana knockout lines.'
+EXPECTED_SHEET_LIST = ['Table_S11_Mutant_Primers']
+DESCRIPTION = 'Verified genotyping and T-DNA left-border primers (LBb1.3 / LBa1) for Chlamydomonas reinhardtii CrAIH1 and Arabidopsis thaliana SALK/NASC knockout lines (33 primer records, TAIR10 coordinate-verified).'
 FIGURES = 'Figures 4, 5, S14-S24'
 
 
@@ -24,10 +25,17 @@ def main() -> int:
         with zipfile.ZipFile(args.verify_xlsx, "r") as zf:
             ok = zf.testzip() is None
         wb = openpyxl.load_workbook(args.verify_xlsx, read_only=True, data_only=True)
-        info = {"table_id": TABLE_ID, "zip_crc_ok": ok, "sheets": {n: wb[n].max_row for n in wb.sheetnames}}
+        actual_sheets = list(wb.sheetnames)
+        sheets_match = actual_sheets == EXPECTED_SHEET_LIST
+        info = {
+            "table_id": TABLE_ID,
+            "zip_crc_ok": ok,
+            "schema_sheets_match": sheets_match,
+            "sheets": {n: wb[n].max_row for n in actual_sheets},
+        }
         wb.close()
         print(json.dumps(info, indent=2))
-        return 0
+        return 0 if (ok and sheets_match) else 1
     print(json.dumps({"table_id": TABLE_ID, "sheets": EXPECTED_SHEETS, "figures": FIGURES, "out": args.out_xlsx}, indent=2))
     return 0
 

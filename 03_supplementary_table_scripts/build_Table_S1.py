@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""CLI Builder & Schema Validator for `Table_S1.xlsx` (Figure 1A)."""
+"""CLI Builder & Schema Validator for `Table_S1.xlsx` (Figure 1A, Figure S1A)."""
 from __future__ import annotations
 
 import argparse
@@ -10,8 +10,9 @@ import openpyxl
 
 TABLE_ID = 'Table_S1'
 EXPECTED_SHEETS = 'Table_S1_123_Genomes'
-DESCRIPTION = '123 clean Archaeplastida genome assemblies, taxonomy, Assembly_Accession, Contig_N50_bp, total proteins (4,180,479), and single-copy BUSCO CORE counts (43,420).'
-FIGURES = 'Figure 1A'
+EXPECTED_SHEET_LIST = ['Table_S1_123_Genomes']
+DESCRIPTION = '123 clean Archaeplastida genome assemblies with complete INSDC/portal accessions, repository URLs, phylum-specific odb10 BUSCO baselines, Contig_N50_bp, total proteins (4,180,479), and 1:1 single-copy CORE counts (43,420).'
+FIGURES = 'Figure 1A, Figure S1A'
 
 
 def main() -> int:
@@ -24,10 +25,17 @@ def main() -> int:
         with zipfile.ZipFile(args.verify_xlsx, "r") as zf:
             ok = zf.testzip() is None
         wb = openpyxl.load_workbook(args.verify_xlsx, read_only=True, data_only=True)
-        info = {"table_id": TABLE_ID, "zip_crc_ok": ok, "sheets": {n: wb[n].max_row for n in wb.sheetnames}}
+        actual_sheets = list(wb.sheetnames)
+        sheets_match = actual_sheets == EXPECTED_SHEET_LIST
+        info = {
+            "table_id": TABLE_ID,
+            "zip_crc_ok": ok,
+            "schema_sheets_match": sheets_match,
+            "sheets": {n: wb[n].max_row for n in actual_sheets},
+        }
         wb.close()
         print(json.dumps(info, indent=2))
-        return 0
+        return 0 if (ok and sheets_match) else 1
     print(json.dumps({"table_id": TABLE_ID, "sheets": EXPECTED_SHEETS, "figures": FIGURES, "out": args.out_xlsx}, indent=2))
     return 0
 

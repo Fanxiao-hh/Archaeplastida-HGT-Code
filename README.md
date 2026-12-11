@@ -1,4 +1,4 @@
-# Horizontal Gene Transfer Drives Evolutionary Innovation in Algae and Plants — Figure Plotting, Table Generation & Downstream Statistical Scripts (`v1.0.0`)
+# Horizontal Gene Transfer Drives Evolutionary Innovation in Algae and Plants - Figure Plotting, Table Generation & Downstream Statistical Scripts (`v1.0.0`)
 
 This repository provides the publication figure plotting scripts (`Figure 1`–`Figure 5` and `Figure S1`–`Figure S24`), supplementary table generation scripts (`Table S1`–`Table S12`), and study-specific downstream statistical/omics helpers accompanying our *iMeta* study:
 
@@ -19,7 +19,7 @@ Archaeplastida-HGT-Code/
 ├── run_all_verification.sh                     # Automated syntax, --help CLI & hygiene test runner
 ├── 01_main_figure_scripts/                     # All 5 Main Figures (Figures 1–5)
 │   ├── plot_Figure_1.py                        # Figure 1A–E (123-genome landscape, WGD zeta..alpha, FastOMA HOG copy & exon stats)
-│   ├── plot_Figure_2.py                        # Figure 2A–D (124 KEGG pathways & map00740 riboflavin biosynthesis)
+│   ├── plot_Figure_2.py                        # Figure 2A–D (128 protein-mapped / 124 catalytic-EC KEGG pathways & map00740 riboflavin biosynthesis)
 │   ├── plot_Figure_3.py                        # Figure 3 (1.2-Ga timeline, paleo-CO2/O2, CA & 8x8 milestone-to-function flow)
 │   ├── plot_Figure_4.py                        # Figure 4A–N (AIH phylogeny, polyamine pathway & 7-regime abiotic stress assays)
 │   └── plot_Figure_5.py                        # Figure 5A–I (Evolutionary-node expression boxplot R^2=0.153, knockouts & DIA proteomics)

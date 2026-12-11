@@ -9,8 +9,9 @@ from pathlib import Path
 import openpyxl
 
 TABLE_ID = 'Table_S5'
-EXPECTED_SHEETS = '01_Species_Family_Synergy .. 04_ThreeWay_Domestication'
-DESCRIPTION = 'WGD copy-number normalization (2,666.47 units), post-order nodal families, FastOMA HOG copy & exon/CDS statistics (Figure 1B-E), and 3-way sequence domestication (Figure S11).'
+EXPECTED_SHEETS = '01_Species_Family_Synergy; 02_Node_Exclusive_Families; 03_PostWGD_Exon_Intron_Stats; 04_ThreeWay_Domestication; 05_SpeciesPaired_FigS11G_12Rows'
+EXPECTED_SHEET_LIST = ['01_Species_Family_Synergy', '02_Node_Exclusive_Families', '03_PostWGD_Exon_Intron_Stats', '04_ThreeWay_Domestication', '05_SpeciesPaired_FigS11G_12Rows']
+DESCRIPTION = 'WGDI WGD copy-number normalization (9,881 raw / 8,098 annotated -> 2,666.47 single-unit equivalents; 1,741.26 bacterial), nodal family diversity, post-WGD FastOMA HOG & exon/intron architecture (Figure 1B-E, n = 68 GFF3 species), and 3-way sequence domestication including 12 species-paired Figure S11G rows.'
 FIGURES = 'Figures 1B-E, S7, S10-S11'
 
 
@@ -24,10 +25,17 @@ def main() -> int:
         with zipfile.ZipFile(args.verify_xlsx, "r") as zf:
             ok = zf.testzip() is None
         wb = openpyxl.load_workbook(args.verify_xlsx, read_only=True, data_only=True)
-        info = {"table_id": TABLE_ID, "zip_crc_ok": ok, "sheets": {n: wb[n].max_row for n in wb.sheetnames}}
+        actual_sheets = list(wb.sheetnames)
+        sheets_match = actual_sheets == EXPECTED_SHEET_LIST
+        info = {
+            "table_id": TABLE_ID,
+            "zip_crc_ok": ok,
+            "schema_sheets_match": sheets_match,
+            "sheets": {n: wb[n].max_row for n in actual_sheets},
+        }
         wb.close()
         print(json.dumps(info, indent=2))
-        return 0
+        return 0 if (ok and sheets_match) else 1
     print(json.dumps({"table_id": TABLE_ID, "sheets": EXPECTED_SHEETS, "figures": FIGURES, "out": args.out_xlsx}, indent=2))
     return 0
 

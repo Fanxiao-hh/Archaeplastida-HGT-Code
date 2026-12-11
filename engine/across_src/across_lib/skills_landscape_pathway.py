@@ -2441,8 +2441,8 @@ def _draw_riboflavin_schematic(ax, enz_stats_map, n_total_species):
         if rate >= 0.12:
             return "#fca5a5", "#dc2626"   # Highly Disseminated HGT
         if sp_cnt > 0:
-            return "#fee2e2", "#ef4444"   # Lowly Disseminated HGT
-        return "#f1f5f9", "#64748b"       # Absence HGT
+            return "#fee2e2", "#ef4444"   # Low-dissemination HGT
+        return "#f1f5f9", "#64748b"       # Absent HGT
 
     def _draw_enz(code, cx, cy, w=10.2, h=5.6):
         fc, ec = _enz_style(code)
@@ -2520,8 +2520,8 @@ def _draw_riboflavin_schematic(ax, enz_stats_map, n_total_species):
     # Legend bar between schematic and enzyme table
     leg_items = [
         ("#fca5a5", "#dc2626", "Highly Disseminated HGT (>=12%)"),
-        ("#fee2e2", "#ef4444", "Lowly Disseminated HGT (<12%)"),
-        ("#f1f5f9", "#64748b", "Absence HGT (0%)"),
+        ("#fee2e2", "#ef4444", "Low-dissemination HGT (<12%)"),
+        ("#f1f5f9", "#64748b", "Absent HGT (0%)"),
     ]
     for idx, (fc, ec, txt) in enumerate(leg_items):
         lx = 6.0 + idx * 31.5

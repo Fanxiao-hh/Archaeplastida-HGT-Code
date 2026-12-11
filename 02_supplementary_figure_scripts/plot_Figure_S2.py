@@ -250,7 +250,7 @@ def build_harmonized_panel_a_svg(n_species: int = 123, n_proteins: int = 4180479
         "</g>"
     )
     add_text(88.0, 347.5, "REFERENCE DB", size=16.0, weight="bold", fill="#FFFFFF")
-    add_text(88.0, 373.0, "OMA · Pfam · vOG", size=14.4, weight="bold", fill="#DCEAF7")
+    add_text(88.0, 373.0, "FastOMA · Pfam · vOG", size=14.4, weight="bold", fill="#DCEAF7")
     add_text(88.0, 400.0, "Swiss-Prot · GTDB", size=14.4, weight="bold", fill="#DCEAF7")
     add_text(88.0, 443.0, "Indexed multi-kingdom", size=14.4, fill=C_SLATE)
 
@@ -286,7 +286,7 @@ def build_harmonized_panel_a_svg(n_species: int = 123, n_proteins: int = 4180479
     cartoons.append(_embed_bio_icon(icons, "bdna_double_helix", 802, 95, 48, "icon_top_dna"))
     add_text(858.0, 108.0, "GENOMES + OMICS", size=14.4, weight="bold", fill=C_INDIGO, anchor="start")
     add_text(858.0, 128.5, "Assemblies · GFF3", size=17.0, weight="bold", fill=C_INK, anchor="start")
-    add_text(858.0, 146.0, "4,872 RNA-seq · TE", size=14.4, fill=C_SLATE, anchor="start")
+    add_text(858.0, 146.0, "4,636 RNA-seq · TE", size=14.4, fill=C_SLATE, anchor="start")
     shapes.append(
         '<path id="e_top_gnm_bar" d="M 946 154 L 946 164 M 868 164 L 1028 164" '
         f'fill="none" stroke="{C_TEAL_MID}" stroke-width="2.3" stroke-linecap="round"/>'
@@ -537,7 +537,7 @@ def build_harmonized_panel_a_svg(n_species: int = 123, n_proteins: int = 4180479
         f'fill="none" stroke="{C_BLUE_DEEP}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
     )
     bus_specs = [
-        (267.0, "OMA · Swiss-Prot", [("MMseqs2", 485.5)], []),
+        (267.0, "FastOMA · Swiss-Prot", [("MMseqs2", 485.5)], []),
         (419.0, "Pfam · HOG · vOG", [("REvolutionH-tl", 477.5), ("DIAMOND", 493.5)], [("HMMER", 477.5), ("MMseqs2", 493.5)]),
         (571.0, "Taxon · bit-scores", [("DIAMOND", 477.5), ("MMseqs2", 493.5)], [("BLASTP", 485.5)]),
         (723.0, "Phylum pools", [("MAFFT / FAMSA", 477.5), ("MUSCLE · trimAl", 493.5)], [("IQ-TREE", 477.5), ("FastTree", 493.5)]),

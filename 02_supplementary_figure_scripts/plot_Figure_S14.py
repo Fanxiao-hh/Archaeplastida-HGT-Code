@@ -92,6 +92,10 @@ def harmonize_s13_svg_to_arial_narrow(svg_path: Path) -> None:
                     order.append(req_k)
             node.set("style", ";".join(f"{k}:{kv[k]}" for k in order if k in kv))
 
+        for bad_err in [f"path{k}" for k in list(range(58, 78)) + list(range(100, 120))]:
+            for pel in root.xpath(f"//*[@id='{bad_err}']"):
+                if pel.getparent() is not None:
+                    pel.getparent().remove(pel)
     svg_path.write_bytes(etree.tostring(root, encoding="utf-8", xml_declaration=True, pretty_print=False))
 
 
@@ -106,7 +110,7 @@ def main() -> int:
     with tempfile.TemporaryDirectory(prefix="figs13_raw_") as tmp:
         raw_s = extract_combined_pdf_vector_page(args.wetlab_source, 63, (88.0, 72.0, 530.0, 492.0), Path(tmp) / "s13.svg")
         harmonize_s13_svg_to_arial_narrow(raw_s)
-        sculpt_standalone_svg_to_4layers(raw_s, Path(args.out_svg), [])
+        sculpt_standalone_svg_to_4layers(raw_s, Path(args.out_svg), [("Cells number/ml", "Cell density (cells/mL)")])
     print('[plot_data OK] Figure_S13 raw layered SVG ->', args.out_svg)
     return 0
 

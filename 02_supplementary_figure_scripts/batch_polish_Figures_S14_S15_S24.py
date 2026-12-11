@@ -140,7 +140,7 @@ def build_s13_v2() -> None:
 
         raw_s13.write_bytes(etree.tostring(root, encoding="utf-8", xml_declaration=True, pretty_print=False))
         layered_s13 = Path(tmp) / "s13_layered.svg"
-        sculpt_standalone_svg_to_4layers(raw_s13, layered_s13, [])
+        sculpt_standalone_svg_to_4layers(raw_s13, layered_s13, [("Cells number/ml", "Cell density (cells/mL)")])
         export_via_inkscape(layered_s13, V11 / "Figure_S13_v2")
 
 
@@ -231,8 +231,8 @@ def build_s22_v2() -> None:
             "AT3G23150": ("(Bacteria)",       "160–313 Ma",   (30.8, 38.0, 44.8)),
             "AT1G04310": ("(Bacteria)",       "1150–1160 Ma", (30.8, 38.0, 44.8)),
             "AT4G03550": ("(Chromalveolate)", "1150–1160 Ma", (218.2, 225.4, 232.2)),
-            "AT1G80050": ("(Bacteria)",       "1333–2101 Ma", (218.2, 225.4, 232.2)),
             "AT4G12440": ("(Bacteria)",       "160–313 Ma",   (218.2, 225.4, 232.2)),
+            "AT1G80050": ("(Bacteria)",       "1333–2101 Ma", (218.2, 225.4, 232.2)),
             "AT5G08170": ("(Bacteria)",       None,           (221.8, 229.8, None)),
         }
         panel_age_envelope = {
@@ -265,9 +265,10 @@ def build_s22_v2() -> None:
             if txt in {"(Bacteria)", "(Viruses)", "(Chromalveolate)"} and y0 < 1000:
                 continue
             if txt in gene_headers and y0 < 1000:
-                donor_str, interval_str, (y_l1, y_l2, y_l3) = gene_headers[txt]
+                eff_gene = "AT4G12440" if (txt == "AT1G80050" and x0 < 1000) else ("AT1G80050" if (txt == "AT4G12440" and x0 > 1000) else txt)
+                donor_str, interval_str, (y_l1, y_l2, y_l3) = gene_headers[eff_gene]
                 cx = 0.5 * (x0 + x1) * scale_pt
-                add_txt(cx, y_l1, txt, 7.3, bold=True, color="#000000", anchor="middle")
+                add_txt(cx, y_l1, eff_gene, 7.3, bold=True, color="#000000", anchor="middle")
                 add_txt(cx, y_l2, donor_str, 6.7, bold=True, color="#000000", anchor="middle")
                 if interval_str and y_l3 is not None:
                     add_txt(cx, y_l3, interval_str, 6.5, bold=True, color="#1e3a5f", anchor="middle")
@@ -287,11 +288,16 @@ def build_s22_v2() -> None:
             if txt in {"A", "B", "C", "D", "E"}:
                 add_txt(ox * scale_pt, oy * scale_pt, txt, 13.5, bold=True, color=col, extra_attrib={"id": f"panel_badge_{txt}"})
             elif d == (1.0, 0.0):
+                txt = {"Plants weight(g)": "Plant weight (g)", "Plants height(cm)": "Plant height (cm)", "Root weight(g)": "Root weight (g)", "Root height(cm)": "Root height (cm)"}.get(txt, txt)
                 if x1 < 425 and y0 > 1500:
                     add_txt(x1 * scale_pt, oy * scale_pt, txt, fsize, bold=is_bold, color=col, anchor="end")
                 else:
                     add_txt(0.5 * (x0 + x1) * scale_pt, oy * scale_pt, txt, fsize, bold=is_bold, color=col, anchor="middle")
             else:
+                if txt == "AT5G25770-2":
+                    txt = "AT2G44560"
+                elif txt == "AT2G44560" and 560 < x0 < 640:
+                    txt = "AT2G44560-2"
                 ang = math.degrees(math.atan2(d[1], d[0]))
                 tx, ty = ox * scale_pt, oy * scale_pt
                 add_txt(tx, ty, txt, fsize, bold=is_bold, color=col, extra_attrib={"transform": f"rotate({ang:.2f},{tx:.2f},{ty:.2f})"})

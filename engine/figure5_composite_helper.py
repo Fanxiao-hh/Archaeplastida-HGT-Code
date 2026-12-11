@@ -4,7 +4,7 @@
 Restores Dr. Ye's full-page Original Main Figure 5 (`data/external_assay_inputs
 CombinedPDF p.45) as Main `Figure_6`:
   - Panel A (top-left): Recomputed live from finalized `data_arch123_M3_clean` (`inclusive` exogenous non-donor
-    HGTs across 4,872 quality-filtered Archaeplastida RNA-seq runs in 73 species), rendered in Dr. Ye's exact
+    HGTs across 4,636 quality-filtered Archaeplastida RNA-seq runs in 73 species), rendered in Dr. Ye's exact
     top-left boxplot + jitter + node-mean + linear-regression visual grammar using 100% Arial Narrow.
   - Panels B–I: 100% vector + high-resolution mutant photograph transplant from `Figure5.pdf` (`37 Ma` Arabidopsis
     mutant phenotypes, Panel C height/weight vs DEG regressions, and Panels D–I cellular metabolic pathway vector
@@ -605,7 +605,7 @@ def write_figure6_caption(stats_a: Dict, out_md: Path) -> None:
     lines = [
         "# Figure 6. Transcriptional domestication and cellular carbon–energy metabolic reprogramming across recent and ancient HGT knockouts in *Arabidopsis thaliana*",
         "",
-        f"**A.** Correlation between the mean expression level ($\\log_2[\\text{{TPM}} + 1]$) of horizontally acquired genes and time elapsed since acquisition across 4,872 quality-filtered RNA-seq runs from 73 Archaeplastida species (Table S8; $n = {stats_a['n_plotted_expressed_hgt']:,}$ expressed exogenous HGT loci across {len(stats_a['ages'])} calibrated evolutionary time nodes from {stats_a['ages'][0]} to {stats_a['ages'][-1]} Mya in the 123-genome cohort). Boxes show medians and interquartile ranges (1.5× IQR whiskers), grey points denote individual loci, red dots mark node means, and the dashed blue line indicates linear regression across ordered acquisition nodes ($R^2 = {stats_a['r2_ordinal']:.3f}$, two-sided $P = {p_ord:.4f}$; chronological Mya regression $R^2 = {stats_a['r2_mya']:.3f}$, $P = {p_mya:.2e}$).",
+        f"**A.** Correlation between the mean expression level ($\\log_2[\\text{{TPM}} + 1]$) of horizontally acquired genes and time elapsed since acquisition across 4,636 quality-filtered RNA-seq runs from 73 Archaeplastida species (Table S10; $n = {stats_a['n_plotted_expressed_hgt']:,}$ expressed exogenous HGT loci across {len(stats_a['ages'])} calibrated evolutionary time nodes from {stats_a['ages'][0]} to {stats_a['ages'][-1]} Mya in the 123-genome cohort). Boxes show medians and interquartile ranges (1.5× IQR whiskers), grey points denote individual loci, red dots mark node means, and the dashed blue line indicates linear regression across ordered acquisition nodes ($R^2 = {stats_a['r2_ordinal']:.3f}$, two-sided $P = {p_ord:.4f}$; chronological Mya regression $R^2 = {stats_a['r2_mya']:.3f}$, $P = {p_mya:.2e}$).",
         "",
         "**B.** Developmental phenotypes of wild-type *A. thaliana* (WT) and representative T-DNA loss-of-function mutant alleles for four recent Brassicaceae-node (37 Ma) HGT loci at 7, 30, and 60 days (Table S10): bacterial-derived *AT5G25770* (*AXE1*, acetylxylan esterase-like; line 3459), bacterial-derived *AT2G44560* (*GH9B11*, glycosyl hydrolase 9B11; lines 7797 and 4191), fungal-derived *AT3G20010* (*CHR9*, chromatin remodeling 9; lines 5573 and 9762), and fungal-derived *AT1G75620* (*GLOX*, glyoxal oxidase-related; line 5931). Exon–intron structures, coding sequences, donor kingdoms, and T-DNA insertion sites (red arrows) are shown above each mutant column.",
         "",

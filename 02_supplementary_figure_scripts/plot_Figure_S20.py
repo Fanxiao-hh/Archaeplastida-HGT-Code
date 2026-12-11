@@ -407,7 +407,7 @@ def write_updated_caption(au: Dict[str, str], n_tips: int, caption_path: Path) -
         "",
         f"**A.** Rooted rectangular maximum-likelihood (`IQ-TREE` v2.4.0, `LG+G4`) phylogeny of adenine phosphoribosyltransferase 2 (legacy label APRT2) (*APRT2* / *APT2*, `AT1G80050`; `{n_tips}` homolog tips across `{sites}` trimmed amino acid sites; taxonomic sampling: `{sampling}`), computed on the finalized 123-genome Archaeplastida cohort (`13/13` functionally validated *A. thaliana* loci retained). Background shading and branch colors indicate major taxonomic lineages, and the focal *A. thaliana* query protein is highlighted in bold red within the plant recipient clade (inferred donor lineage: {donor}; acquisition node age: `~{age_ma} Ma`). In 10,000-replicate `RELL` approximately unbiased (`AU`) topology constraint testing (`Table S10` and `Table S12`), the unconstrained HGT topology ($H_1$) significantly rejected hierarchical vertical Tree-of-Life monophyly ($H_0$) with $\\Delta\\ln L = {d_lnl:,.2f}$ and $p\\text{{-AU}}(H_0) = {p_au}$.",
         "",
-        f"**B.** Phenotypic characterization of homozygous T-DNA insertion mutant alleles (`MT-5681` and `MT-8021`; see `Table S10` locus reconciliation for `N670501` / `SALK_031447C` and `N662062` / `SALK_034065C`) compared with wild-type (`WT`) *A. thaliana* (`10 cm` scale bar), with the phosphoribosyltransferase (`Pribosyltran`) domain architecture and T-DNA insertion sites (red arrows) shown beneath the photographs.",
+        f"**B.** Phenotypic characterization of homozygous T-DNA insertion mutant alleles (`MT-2062` [`N662062 / SALK_034065C`] and `MT-0501` [`N670501 / SALK_031447C`]; `Table S11` and `Table S12`) compared with wild-type (`WT`) *A. thaliana* (`10 cm` scale bar), with the phosphoribosyltransferase (`Pribosyltran`) domain architecture and T-DNA insertion sites (red arrows) shown beneath the photographs.",
         "",
     ]
     txt = "\n".join(lines)
@@ -465,7 +465,7 @@ def main() -> int:
             leaf_fontsize_pt=2.95,
             highlight_substrings=("Arabidopsis",),
         )
-        plate_png = extract_clean_right_plate(args.wetlab_source, 69, 0.625, tdir / "plate_figure_s19.png")
+        plate_png = extract_clean_right_plate(args.wetlab_source, 68, 0.615, tdir / "plate_figure_s19.png")
         panels = [
             {
                 "type": "svg",
@@ -504,7 +504,7 @@ def main() -> int:
                 "label_y": 21,
                 "label_size": 15.0,
             },
-        ] + [{'type': 'rect_mask', 'id': 'mask_s19_protein_len', 'x': 839.9, 'y': 598.58, 'w': 80.26, 'h': 11.7, 'fill': '#ffffff', 'top_layer': True}, {'type': 'badge', 'id': 'typo_patch_s19_protein_len', 'x': 841.0, 'y': 607.6, 'text': 'protein length (aa)', 'font_family': 'Arial Narrow', 'fontsize': 8.4, 'bold': False, 'fg': '#0f172a'}]
+        ] + []
 
         out_svg_p = Path(args.out_svg)
         compose_svg_panels(canvas_w=1120.0, canvas_h=720.0, panels=panels, out_svg=out_svg_p)

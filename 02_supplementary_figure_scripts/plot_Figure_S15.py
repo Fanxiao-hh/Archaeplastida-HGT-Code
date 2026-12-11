@@ -110,7 +110,7 @@ def main() -> int:
     with tempfile.TemporaryDirectory(prefix="figs14_raw_") as tmp:
         raw_s = extract_combined_pdf_vector_page(args.wetlab_source, 64, (88.0, 72.0, 530.0, 430.0), Path(tmp) / "s14.svg")
         harmonize_s14_svg_to_arial_narrow(raw_s)
-        sculpt_standalone_svg_to_4layers(raw_s, Path(args.out_svg), [("Wideth", "Width")])
+        sculpt_standalone_svg_to_4layers(raw_s, Path(args.out_svg), [("Wideth", "Width (μm)"), ("Width", "Width (μm)"), ("Length", "Length (μm)"), ("Volume", "Volume (μm³)")])
     print('[plot_data OK] Figure_S14 raw layered SVG ->', args.out_svg)
     return 0
 

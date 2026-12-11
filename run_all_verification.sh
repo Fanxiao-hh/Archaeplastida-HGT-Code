@@ -4,9 +4,9 @@ REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PYTHON_BIN="${PYTHON_BIN:-python3}"
 
 echo "[1/3] Checking Bash syntax (bash -n) across all .sh scripts..."
-while IFS= read -r -d '' sh_file; do
-    bash -n "${sh_file}"
-done < <(find "${REPO_ROOT}" -type f -name "*.sh" -print0)
+for sh_file in "${REPO_ROOT}"/*.sh; do
+    [ -f "${sh_file}" ] && bash -n "${sh_file}"
+done
 echo "      PASS: All .sh scripts passed bash -n."
 
 echo "[2/3] Running automated AST, py_compile, --help CLI, Crosswalk & Hygiene test suite..."

@@ -4,7 +4,7 @@ Dr. Ye's original `Figure5.pdf` proteomics pie charts (`Panels D–I`), `Panel C
 
 - `Figure_5_v8A_OnlyPanelA_Updated`:
     * `Panel A`: Recomputed live on the finalized 123-genome `data_arch123_M3_clean` HGT dataset incorporating
-      `panplant_hgt_pipeline/blocks/timeHGT` bounded geological times (`InferredMidpointMya`) across 4,872 RNA-seq runs (73 species).
+      `panplant_hgt_pipeline/blocks/timeHGT` bounded geological times (`InferredMidpointMya`) across 4,636 RNA-seq runs (73 species).
     * `Panels B–I`: 100.00% untouched original `Figure5.pdf` vector motifs, lossless 600-DPI mutant photographs,
       `Panel C` regressions, and `Panels D–I` proteomics pie charts (`100% Arial Narrow`, `Type3 == 0`).
 
@@ -22,7 +22,7 @@ for _ed in (_Path(__file__).resolve().parents[1] / "engine", _Path(__file__).res
     if _ed.is_dir() and str(_ed) not in _sys.path:
         _sys.path.insert(0, str(_ed))
 if __name__ == "__main__" and ("-h" in _sys.argv[1:] or "--help" in _sys.argv[1:]):
-    _p = _ap.ArgumentParser(description='Plot Main Figure 5 (Panels A-I): Evolutionary-node expression boxplot regression (Panel A: R^2 = 0.153, P = 0.025 across 33 nodes, 4,872 RNA-seq runs), 37-68 Ma knockout phenotypes (B-C), and 6-pathway DIA proteomics maps (D-I).')
+    _p = _ap.ArgumentParser(description='Plot Main Figure 5 (Panels A-I): Evolutionary-node expression boxplot regression (Panel A: R² = 0.153, P = 0.025 across 33 nodes, 4,636 RNA-seq runs), 37-68 Ma knockout phenotypes (B-C), and 6-pathway DIA proteomics maps (D-I).')
     _p.add_argument("--data-dir", type=str, default="inputs/cohort", help="Input 123-genome result/cohort directory")
     _p.add_argument("--out", type=str, default='outputs/Main_Figures/Figure_5.svg', help="Output figure or table path")
     _p.parse_args()

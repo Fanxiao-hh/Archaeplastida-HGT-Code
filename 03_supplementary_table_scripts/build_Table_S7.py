@@ -10,6 +10,7 @@ import openpyxl
 
 TABLE_ID = 'Table_S7'
 EXPECTED_SHEETS = 'Table_S7_Node_Functional_GO'
+EXPECTED_SHEET_LIST = ['Table_S7_Node_Functional_GO']
 DESCRIPTION = '8 evolutionary milestones x 8 adaptive functional modules GO and acquired gene convergence matrix.'
 FIGURES = 'Figure 3'
 
@@ -24,10 +25,17 @@ def main() -> int:
         with zipfile.ZipFile(args.verify_xlsx, "r") as zf:
             ok = zf.testzip() is None
         wb = openpyxl.load_workbook(args.verify_xlsx, read_only=True, data_only=True)
-        info = {"table_id": TABLE_ID, "zip_crc_ok": ok, "sheets": {n: wb[n].max_row for n in wb.sheetnames}}
+        actual_sheets = list(wb.sheetnames)
+        sheets_match = actual_sheets == EXPECTED_SHEET_LIST
+        info = {
+            "table_id": TABLE_ID,
+            "zip_crc_ok": ok,
+            "schema_sheets_match": sheets_match,
+            "sheets": {n: wb[n].max_row for n in actual_sheets},
+        }
         wb.close()
         print(json.dumps(info, indent=2))
-        return 0
+        return 0 if (ok and sheets_match) else 1
     print(json.dumps({"table_id": TABLE_ID, "sheets": EXPECTED_SHEETS, "figures": FIGURES, "out": args.out_xlsx}, indent=2))
     return 0
 
