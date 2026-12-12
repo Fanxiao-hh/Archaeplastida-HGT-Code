@@ -83,18 +83,18 @@ C_MUTED = "#94A3B8"
 C_GRID = "#E2E8F0"
 C_BAND = "#F4F7FA"
 
-C_BLUE_DEEP = "#1B3B6F"     # Conserved CORE / Reference DB / Step 1C / M4
-C_STEEL = "#265380"         # Step 1B / G2 / CORE arc
-C_TEAL_BLUE = "#1A6070"     # Step 1A / G1 / Ortholog S
+C_BLUE_DEEP = "#DCE7F4"     # Soft pastel slate-blue header harmonized with Panels B-G
+C_STEEL = "#DFEAF6"         # Soft pastel steel-blue Step 1B / G2
+C_TEAL_BLUE = "#DAEDF0"     # Soft pastel teal-slate Step 1A / G1
 C_BLUE_MID = "#4A7BB7"
 C_BLUE_PALE = "#E6EEF8"
 
-C_TEAL_DEEP = "#146C5E"     # Step 0 / Query Cohort / M3 (Optimal) / Synteny Gate G4
+C_TEAL_DEEP = "#DBF0EA"     # Soft pastel sage-mint Step 0 / Synteny Gate G4
 C_TEAL_MID = "#2B8A78"      # Flow arrows / Pareto step / HGT loci
 C_TEAL_PALE = "#DFF2EE"
 
-C_INDIGO = "#5B4B8A"        # Vendor software / Genomes+Omics / Step 2B / M2 / Whole-proteome
-C_CORAL = "#C04838"         # Step 2A / Gate G3 / M1 / AU threshold / Clade medians
+C_INDIGO = "#E5E0F3"        # Soft pastel lavender-indigo Step 2B
+C_CORAL = "#F7E1DD"         # Soft pastel coral-blush Step 2A / Gate G3
 C_CORAL_SOFT = "#D96B5A"
 C_OCHRE = "#B56E22"         # Paralog D node accent only (muted warm ochre)
 C_BLUSH_WASH = "#FDF2F0"

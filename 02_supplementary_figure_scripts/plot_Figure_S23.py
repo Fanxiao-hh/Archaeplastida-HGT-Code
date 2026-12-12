@@ -85,11 +85,13 @@ def build_supp_v2(out_svg: Path) -> Dict:
     h_in = b4.A4_H_MM / 25.4   # 11.6929 in (297.0 mm)
     fig = plt.figure(figsize=(w_in, h_in), dpi=300)
 
-    # Top-Right Genotype Legend (sits cleanly above Panel B)
+    # Top-Right Genotype Legend (sits cleanly above Panel B; Col 2 = etr2 [MT-7734, orange], Col 3 = ahk5 [MT-5824, crimson])
+    oth_fill_swapped = {"WT": b4.OTH_FILL["WT"], "ETR2": b4.OTH_FILL["AHK5"], "AHK5": b4.OTH_FILL["ETR2"]}
+    oth_edge_swapped = {"WT": b4.OTH_EDGE["WT"], "ETR2": b4.OTH_EDGE["AHK5"], "AHK5": b4.OTH_EDGE["ETR2"]}
     legend_handles = [
-        Patch(facecolor=b4.OTH_FILL["WT"], edgecolor=b4.OTH_EDGE["WT"], linewidth=0.85, label="WT (Col-0)"),
-        Patch(facecolor=b4.OTH_FILL["AHK5"], edgecolor=b4.OTH_EDGE["AHK5"], linewidth=0.85, label="$\\it{ahk5}$ (AT5G10720)"),
-        Patch(facecolor=b4.OTH_FILL["ETR2"], edgecolor=b4.OTH_EDGE["ETR2"], linewidth=0.85, label="$\\it{etr2}$ (AT3G23150)"),
+        Patch(facecolor=oth_fill_swapped["WT"], edgecolor=oth_edge_swapped["WT"], linewidth=0.85, label="WT (Col-0)"),
+        Patch(facecolor=oth_fill_swapped["ETR2"], edgecolor=oth_edge_swapped["ETR2"], linewidth=0.85, label="$\\it{etr2}$ (AT3G23150)"),
+        Patch(facecolor=oth_fill_swapped["AHK5"], edgecolor=oth_edge_swapped["AHK5"], linewidth=0.85, label="$\\it{ahk5}$ (AT5G10720)"),
     ]
     fig.legend(
         handles=legend_handles, loc="upper right", ncol=3, frameon=True,
@@ -99,7 +101,7 @@ def build_supp_v2(out_svg: Path) -> Dict:
         bbox_to_anchor=(0.972, 0.988),
     )
 
-    geno_lbls = [("WT", False), ("ahk5", True), ("etr2", True)]
+    geno_lbls = [("WT", False), ("etr2", True), ("ahk5", True)]
 
     x_left = 0.084
     x_right = 0.564
@@ -117,10 +119,12 @@ def build_supp_v2(out_svg: Path) -> Dict:
         bar_s, "1 cm", geno_fs=8.8, row_fs=8.2, bar_fs=7.6,
     )
 
+    treat_ctrl_map = dict(b4.TREAT_FULL, Control="Ctrl")
+
     ax_b = fig.add_axes([x_right, 0.727, col_w, 0.172])
     b4.draw_3geno_stress_boxplot(
         ax_b, bundle, "seedling", "主根长_mm", "Primary root length (mm)",
-        ["WT", "AHK5", "ETR2"], b4.OTH_FILL, b4.OTH_EDGE, b4.TREAT_FULL, rng,
+        ["WT", "ETR2", "AHK5"], oth_fill_swapped, oth_edge_swapped, treat_ctrl_map, rng,
         empty_note_by_tr={"LowTemp": "n.g."},
         axis_fs=8.8, tick_fs=7.8, cld_fs=7.4,
     )
@@ -129,7 +133,7 @@ def build_supp_v2(out_svg: Path) -> Dict:
     ax_c = fig.add_axes([x_left, 0.550, col_w, 0.134])
     b4.draw_3geno_stress_boxplot(
         ax_c, bundle, "seedling", "侧根数", "Lateral roots (no.)",
-        ["WT", "AHK5", "ETR2"], b4.OTH_FILL, b4.OTH_EDGE, b4.TREAT_FULL, rng,
+        ["WT", "ETR2", "AHK5"], oth_fill_swapped, oth_edge_swapped, treat_ctrl_map, rng,
         empty_note_by_tr={"LowTemp": "n.g."},
         axis_fs=8.8, tick_fs=7.8, cld_fs=7.4,
     )
@@ -137,7 +141,7 @@ def build_supp_v2(out_svg: Path) -> Dict:
     ax_d = fig.add_axes([x_right, 0.550, col_w, 0.134])
     b4.draw_3geno_stress_boxplot(
         ax_d, bundle, "seedling", "地上部面积_mm2", "Shoot area (mm²)",
-        ["WT", "AHK5", "ETR2"], b4.OTH_FILL, b4.OTH_EDGE, b4.TREAT_FULL, rng,
+        ["WT", "ETR2", "AHK5"], oth_fill_swapped, oth_edge_swapped, treat_ctrl_map, rng,
         empty_note_by_tr={"LowTemp": "n.g."},
         axis_fs=8.8, tick_fs=7.8, cld_fs=7.4,
     )
@@ -165,14 +169,14 @@ def build_supp_v2(out_svg: Path) -> Dict:
     ax_g = fig.add_axes([x_left, 0.208, col_w, 0.134])
     b4.draw_3geno_stress_boxplot(
         ax_g, bundle, "plant", "株高_cm", "Plant height (cm)",
-        ["WT", "AHK5", "ETR2"], b4.OTH_FILL, b4.OTH_EDGE, b4.TREAT_FULL, rng,
+        ["WT", "ETR2", "AHK5"], oth_fill_swapped, oth_edge_swapped, treat_ctrl_map, rng,
         axis_fs=8.8, tick_fs=7.8, cld_fs=7.4,
     )
 
     ax_h = fig.add_axes([x_right, 0.208, col_w, 0.134])
     b4.draw_3geno_stress_boxplot(
         ax_h, bundle, "plant", "绿色面积_cm2", "Rosette area (cm²)",
-        ["WT", "AHK5", "ETR2"], b4.OTH_FILL, b4.OTH_EDGE, b4.TREAT_FULL, rng,
+        ["WT", "ETR2", "AHK5"], oth_fill_swapped, oth_edge_swapped, treat_ctrl_map, rng,
         axis_fs=8.8, tick_fs=7.8, cld_fs=7.4,
     )
 
@@ -184,12 +188,12 @@ def build_supp_v2(out_svg: Path) -> Dict:
     for t_idx, tr in enumerate(b4.TREATMENTS):
         base_x = t_idx * step_x
         tick_centers.append(base_x + 1.0)
-        for g_idx, gt in enumerate(["WT", "AHK5", "ETR2"]):
+        for g_idx, gt in enumerate(["WT", "ETR2", "AHK5"]):
             x = base_x + g_idx * 1.0
             alv, tot = surv.get((tr, gt), (0, 0))
             pct = (100.0 * alv / tot) if tot > 0 else 0.0
-            ax_i.bar([x], [pct], width=0.68, facecolor=b4.OTH_FILL[gt], alpha=0.78,
-                     edgecolor=b4.OTH_EDGE[gt], linewidth=0.7, zorder=3)
+            ax_i.bar([x], [pct], width=0.68, facecolor=oth_fill_swapped[gt], alpha=0.78,
+                     edgecolor=oth_edge_swapped[gt], linewidth=0.7, zorder=3)
             if tot > 0:
                 ax_i.text(x, pct + 2.5, f"{alv}/{tot}", ha="center", va="bottom",
                           fontsize=6.8, color="#1e293b", rotation=90)
@@ -199,7 +203,7 @@ def build_supp_v2(out_svg: Path) -> Dict:
     ax_i.set_ylim(0, 124)
     ax_i.set_yticks([0, 25, 50, 75, 100])
     ax_i.set_xticks(tick_centers)
-    ax_i.set_xticklabels([b4.TREAT_FULL[tr] for tr in b4.TREATMENTS], fontsize=7.8, linespacing=1.08)
+    ax_i.set_xticklabels([treat_ctrl_map[tr] for tr in b4.TREATMENTS], fontsize=7.8, linespacing=1.08)
     ax_i.set_ylabel("Survival (%)", fontsize=8.8, fontweight="bold", labelpad=2.5)
     ax_i.tick_params(axis="y", labelsize=7.8, pad=1.8)
     ax_i.tick_params(axis="x", pad=2.0)
@@ -209,7 +213,7 @@ def build_supp_v2(out_svg: Path) -> Dict:
     ax_j = fig.add_axes([x_right, 0.036, col_w, 0.134])
     b4.draw_3geno_stress_boxplot(
         ax_j, bundle, "rewater", "绿色面积_cm2", "Green area after recovery (cm²)",
-        ["WT", "AHK5", "ETR2"], b4.OTH_FILL, b4.OTH_EDGE, b4.TREAT_FULL, rng,
+        ["WT", "ETR2", "AHK5"], oth_fill_swapped, oth_edge_swapped, treat_ctrl_map, rng,
         empty_note_by_tr={"HighTemp": "dead"},
         axis_fs=8.8, tick_fs=7.8, cld_fs=7.4,
     )

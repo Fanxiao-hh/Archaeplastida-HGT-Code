@@ -1756,9 +1756,12 @@ def _compute_and_draw_figure_s8(
         ax_a_hgt.set_ylabel("HGT families", fontsize=8.5, fontweight="bold")
         ax_a_core.set_ylabel("Core families", fontsize=8.5, fontweight="bold")
 
-        h_a1, l_a1 = ax_a_core.get_legend_handles_labels()
-        h_a2, l_a2 = ax_a_hgt.get_legend_handles_labels()
-        ax_a_hgt.legend(h_a1 + h_a2, l_a1 + l_a2, loc="upper left", ncol=2, frameon=True,
+        from matplotlib.lines import Line2D
+        leg_handles = [
+            Line2D([0], [0], color=col_core, lw=2.3, marker="none", label="Core-exclusive gene families"),
+            Line2D([0], [0], color=col_hgt, lw=2.3, marker="none", label="HGT-exclusive gene families"),
+        ]
+        ax_a_hgt.legend(handles=leg_handles, loc="upper left", ncol=2, frameon=True,
                         facecolor="white", edgecolor="#cbd5e1", fontsize=8.5)
     ax_a_hgt.text(-0.045, 1.12, "A  Ancient Evolutionary Nodes", transform=ax_a_hgt.transAxes,
                   fontsize=12, fontweight="bold", va="top", ha="left")
@@ -3117,9 +3120,11 @@ def _draw_figure_3_innovation_timeline(
         ax_leg_geo.set_xlim(0, 1)
         ax_leg_geo.set_ylim(0, 1)
         ax_leg_geo.text(0.04, 0.84, "Shadow color", fontsize=9.2, fontweight="bold", color="#0f172a")
-        ax_leg_geo.add_patch(Rectangle((0.04, 0.54), 0.24, 0.14, facecolor="#9ae69c", edgecolor="#16a34a", lw=0.6))
+        ax_leg_geo.add_patch(Rectangle((0.04, 0.54), 0.24, 0.14, facecolor="#bce0c3", edgecolor="none"))
+        ax_leg_geo.plot([0.04, 0.28], [0.68, 0.68], color="#2b673b", lw=1.1, solid_capstyle="butt")
         ax_leg_geo.text(0.33, 0.61, "CO2", va="center", fontsize=8.2, fontweight="bold")
-        ax_leg_geo.add_patch(Rectangle((0.04, 0.25), 0.24, 0.14, facecolor="#b8f2fc", edgecolor="#0284c7", lw=0.6))
+        ax_leg_geo.add_patch(Rectangle((0.04, 0.25), 0.24, 0.14, facecolor="#b4e0f5", edgecolor="none"))
+        ax_leg_geo.plot([0.04, 0.28], [0.39, 0.39], color="#3177aa", lw=1.1, solid_capstyle="butt")
         ax_leg_geo.text(0.33, 0.32, "O2", va="center", fontsize=8.2, fontweight="bold")
     else:
         ax_g1.axis("off")

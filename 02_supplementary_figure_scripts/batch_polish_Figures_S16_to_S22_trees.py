@@ -1045,34 +1045,39 @@ def build_single_locus_figure(
 
     if pl_indices:
         a_mid = 0.5 * (ang_of[leaves[min(pl_indices)]] + ang_of[leaves[max(pl_indices)]])
-        tx_p, ty_p = 1.24 * math.cos(a_mid), 1.24 * math.sin(a_mid)
-        tx_p = max(-0.92, min(0.92, tx_p))
-        ty_p = max(-1.22, min(1.04, ty_p))
-        if abs(tx_p - (-0.24)) < 0.68 and ty_p > 0.90:
-            tx_p = 0.62 if tx_p >= -0.24 else -0.88
-        ax_circ.plot([1.115 * math.cos(a_mid), tx_p], [1.115 * math.sin(a_mid), ty_p],
-                     color="#16a34a", lw=0.85, zorder=8)
-        ax_circ.text(
-            tx_p, ty_p, f"Viridiplantae\n(nested in {cfg['nested_in_txt']})",
-            ha="center", va="center", fontsize=8.0, fontweight="bold", color="#14532d",
-            linespacing=1.34,
-            bbox={"boxstyle": "round,pad=0.16", "facecolor": "#dcfce7", "edgecolor": "#16a34a", "linewidth": 0.8},
+        tx_p, ty_p = 1.24 * math.cos(a_mid) - 0.10, max(1.06, 1.28 * math.sin(a_mid))
+        tx_p = max(-0.12, min(0.86, tx_p))
+        ax_circ.annotate(
+            f"Viridiplantae\n(nested in {cfg['nested_in_txt']})",
+            xy=(1.10 * math.cos(a_mid - 0.04), 1.10 * math.sin(a_mid - 0.04)),
+            xytext=(tx_p, ty_p),
+            ha="center", va="center", fontsize=9.6, fontweight="bold", color="#14532d",
+            linespacing=1.22,
+            bbox={"boxstyle": "round,pad=0.20", "facecolor": "#dcfce7", "edgecolor": "#16a34a", "linewidth": 0.90},
+            arrowprops={"arrowstyle": "-|>", "color": "#16a34a", "lw": 1.35, "shrinkA": 0, "shrinkB": 0},
             zorder=9,
         )
 
     ax_circ.text(0, -0.02, f"n = {n_lf}\nhomologs", ha="center", va="center",
-                 fontsize=7.6, fontweight="bold", color="#334155", linespacing=1.34, zorder=6)
+                 fontsize=9.4, fontweight="bold", color="#334155", linespacing=1.22, zorder=6)
 
     ax_circ.set_xlim(-1.36, 1.36)
     ax_circ.set_ylim(-1.36, 1.37)
     ax_circ.axis("off")
 
-    a_cone = 0.5 * (ang_of[leaves[min(pl_indices)]] + ang_of[leaves[max(pl_indices)]]) if pl_indices else 0.0
-    cx_cone = 0.010 + 0.428 * (1.08 * math.cos(a_cone) + 1.36) / 2.72
-    cy_cone = 0.018 + 0.880 * (1.08 * math.sin(a_cone) + 1.36) / 2.73
+    # Exact 4-vertex zoom projection trapezoid snapping from outer corners of the circular wedge to ax_zoom corners
+    circ_box_w_pt = 0.428 * wa * fig_w_pt
+    circ_box_h_pt = 0.880 * ha * fig_h_pt
+    side_pt = min(circ_box_w_pt, circ_box_h_pt)
+    off_y_card = 0.018 + 0.5 * (0.880 - side_pt / (ha * fig_h_pt))
+    span_y_card = side_pt / (ha * fig_h_pt)
+    a_c0 = math.radians(a_max_deg) if pl_indices else 0.1
+    a_c1 = math.radians(a_min_deg) if pl_indices else -0.1
+    c_tl = (0.010 + 0.428 * (1.13 * math.cos(a_c0) + 1.36) / 2.72, off_y_card + span_y_card * (1.13 * math.sin(a_c0) + 1.36) / 2.73)
+    c_bl = (0.010 + 0.428 * (1.13 * math.cos(a_c1) + 1.36) / 2.72, off_y_card + span_y_card * (1.13 * math.sin(a_c1) + 1.36) / 2.73)
     cone = Polygon(
-        [(cx_cone, cy_cone), (0.452, 0.885), (0.452, 0.045)],
-        closed=True, facecolor="#dcfce7", edgecolor="#86efac", linewidth=0.65, alpha=0.36, zorder=1,
+        [c_tl, (0.452, 0.894), (0.452, 0.022), c_bl],
+        closed=True, facecolor="#dcfce7", edgecolor="#86efac", linewidth=0.80, alpha=0.40, zorder=1,
     )
     ax_card.add_patch(cone)
 
@@ -1187,7 +1192,7 @@ def build_single_locus_figure(
 
     # Track per-taxid accession consumption so paralogs never duplicate an accession
     tx_acc_cursor: Dict[str, int] = {}
-    lbl_fs = 8.0 if n_z <= 18 else (7.7 if n_z <= 22 else 7.3)
+    lbl_fs = 10.4 if n_z <= 18 else (10.0 if n_z <= 22 else 9.6)
 
     for i, item in enumerate(zoom_items):
         if item in collapsed_nodes:
@@ -1347,7 +1352,7 @@ def build_single_locus_figure(
         return base_nm
 
     k_labels = [display_kgd_label(k) for k in ordered_k]
-    leg_fs = 7.7 if len(ordered_k) >= 9 else 8.3
+    leg_fs = 8.9 if len(ordered_k) >= 9 else (9.4 if len(ordered_k) == 8 else 10.0)
     char_factor = 0.00345 if len(ordered_k) >= 9 else 0.00395
     swatch_w = 0.0092 if len(ordered_k) >= 9 else 0.0105
     pad_item = 0.0155 if len(ordered_k) >= 9 else 0.0195

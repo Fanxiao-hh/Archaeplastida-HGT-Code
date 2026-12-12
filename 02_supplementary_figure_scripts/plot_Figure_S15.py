@@ -63,7 +63,7 @@ def build_figure_s15(source_svg: Path, out_svg: Path) -> None:
     sub_d = copy.deepcopy(orig_root.xpath("//*[@id='fig4_subpanel_D']")[0])
     heal_cutout_gradient_backgrounds(sub_d)
 
-    w_pt, h_pt = 540.0, 800.0
+    w_pt, h_pt = 540.0, 865.0
     nsmap = {None: SVG_NS, "inkscape": INK_NS, "xlink": XLINK_NS}
     root = etree.Element(
         f"{{{SVG_NS}}}svg",
@@ -80,13 +80,13 @@ def build_figure_s15(source_svg: Path, out_svg: Path) -> None:
     etree.SubElement(bg, f"{{{SVG_NS}}}rect", attrib={"x": "0", "y": "0", "width": f"{w_pt:.2f}", "height": f"{h_pt:.2f}", "fill": "#ffffff"})
 
     tracks = etree.SubElement(root, f"{{{SVG_NS}}}g", attrib={"id": "01_AtAIH_Functional_Enrichment_Panels"})
-    grp_a = etree.SubElement(tracks, f"{{{SVG_NS}}}g", attrib={"id": "panel_A_ternary_GO", "transform": "translate(-509.11,-59.42) scale(1.58000)"})
+    grp_a = etree.SubElement(tracks, f"{{{SVG_NS}}}g", attrib={"id": "panel_A_ternary_GO", "transform": "translate(-788.10,-96.30) scale(2.24360)"})
     grp_a.append(sub_c)
-    grp_bc = etree.SubElement(tracks, f"{{{SVG_NS}}}g", attrib={"id": "panels_BC_kegg_go_enrichment", "transform": "translate(13.28,-315.68) scale(2.34000)"})
+    grp_bc = etree.SubElement(tracks, f"{{{SVG_NS}}}g", attrib={"id": "panels_BC_kegg_go_enrichment", "transform": "translate(13.28,-253.68) scale(2.34000)"})
     grp_bc.append(sub_d)
 
     typo = etree.SubElement(root, f"{{{SVG_NS}}}g", attrib={"id": "02_Typography_and_Labels"})
-    for ltr, bx, by in (("A", 104.0, 26.0), ("B", 16.0, 282.0), ("C", 278.0, 282.0)):
+    for ltr, bx, by in (("A", 16.0, 28.0), ("B", 16.0, 344.0), ("C", 278.0, 344.0)):
         t = etree.SubElement(
             typo,
             f"{{{SVG_NS}}}text",

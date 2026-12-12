@@ -434,8 +434,12 @@ def render(data_dir: Path, out_stem: Path, stats_dir: Path | None = None) -> dic
         cv.text(531.5, yc + 2.1, d_lbl, 6.3, bold=True, color="#101214", align="start")
 
     cv.text(519.0, 279.0, "Shadow color", 9.4, bold=True, color="#101214", align="start")
-    cv.subscript_formula(537.5, 293.6, "CO", "2", size=6.9, sub_size=4.5)
-    cv.subscript_formula(537.8, 306.9, "O", "2", size=6.9, sub_size=4.5)
+    cv.rect_fill(516.12, 288.68, 17.64, 5.30, fill="#bce0c3", stroke=None)
+    cv.line(516.12, 288.68, 533.76, 288.68, color="#2b673b", lw=0.95)
+    cv.subscript_formula(537.5, 293.6, "CO", "2", size=6.9, sub_size=4.6)
+    cv.rect_fill(516.12, 301.90, 17.64, 5.30, fill="#b4e0f5", stroke=None)
+    cv.line(516.12, 301.90, 533.76, 301.90, color="#3177aa", lw=0.95)
+    cv.subscript_formula(537.5, 306.8, "O", "2", size=6.9, sub_size=4.6)
 
     cv.text(519.0, 378.8, "Line thickness", 9.4, bold=True, color="#101214", align="start")
     for yc, go_tier in [(390.23, 100), (398.26, 50), (406.45, 25)]:
